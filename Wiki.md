@@ -39,12 +39,12 @@ Software: Visual studio, Git
 ## Links
 
 #### SO
-[Download Ubuntu:](https://ubuntu.com/download/desktop)
-[Download Windows (10 or 11)](https://www.microsoft.com/es-es/windows?r=1)
+* [Download Ubuntu:](https://ubuntu.com/download/desktop)
+* [Download Windows (10 or 11)](https://www.microsoft.com/es-es/windows?r=1)
 
 #### Development ecosystem.
-[Visual Studio](https://code.visualstudio.com/)
-[Git](https://git-scm.com/)
+* [Visual Studio](https://code.visualstudio.com/)
+* [Git](https://git-scm.com/)
 
 ## License 
-CC-By-SA
+This poyect has a CC-By-SA License
