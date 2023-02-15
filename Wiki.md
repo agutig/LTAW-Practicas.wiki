@@ -1,6 +1,7 @@
 # LTAW : TODO
 
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P0/wiki/Logo_URJC.png)
+![](https://github.com/agutig/LTAW-Practicas/blob/main/P0/wiki/backLogo.png)
 
 This project is dedicated to developing the necessary practices of the subject **_"LTAW"_** taught by the URJC.
 This subject is focused on the development of web technologies from the backend perspective.
