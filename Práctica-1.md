@@ -33,3 +33,22 @@ En mi caso en concreto, elegí una tienda de moviles ya que considero que es bas
 
 
 # Documentación técnica
+
+## Front-end
+La parte front-end del proyecto cuenta con una pagina principal "index.html" , la cual es llamada cuando se hace peticion al recurso raiz "/" y a su vez invocará al resto de recursos utilizados en la vista, entre los cuales caben destacar el estilo y el codigo de la vista y las imagenes de los distintos.
+
+El codigo de esta vista, situado en el archivo code/index.js simplemente gestiona el efecto visual de aparicion del contenido en scroll y el movimiento de las reviews situado al final de la página.
+
+El resto de interactividad del usuario esta centrada en 'onclicks' configurados en el propio html que redirigiran a los recursos html
+estaticos donde se situan las paginas de los productos
+* iphone.html
+* samsung.html
+* xiaomi.html
+
+Estas vistas html presentan un codigo y estilo comun ya que estas paginas siguen la misma estructura, siendo especialmente desafiante a la hora de gestionar el carrusel de fotos pues a traves de codigo es necesario manejar las distintas urls asociadas a las imagenes manejadas. El truco consiste en utilizar una estructura de datos solida que te permita manipular los nombres del fichero con sencillez, siendo el caso de esta paractica:
+
+                                                     mv_marca_producto_NumeroImagen
+
+Esto se puede ver en diversos archivos de P1/images
+
+![](./p1/wiki/f1.png)
