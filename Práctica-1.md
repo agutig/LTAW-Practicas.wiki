@@ -31,6 +31,11 @@ En mi caso en concreto, elegí una tienda de moviles ya que considero que es bas
 
 # Manual de usuario
 
+## Descarga del codigo e inicio de la aplicacion
+
+
+## Demostracion de las diversas caracteristicas de la web
+
 
 # Documentación técnica
 
