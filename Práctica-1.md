@@ -58,6 +58,6 @@ El resto del codigo simplemente escucha cuando los botones del carrusel son apre
 ## Back-end
 Esta realizado con Node.js y escucha en el puerto 9000. Todo su codigo esta situado en el archivo tienda.js y consta de tres funciones basicas que ayudan a mantener el codigo limpio.
 
-*OK -> Devuelve el fichero pedido ademas de un 200 OK
-*NOT_OK -> Se activa cuando un recurso no puede ser encontrado, devuelve un fichero "error.html" junto con un status 404
-*print_info_req -> Se activa cada vez que llega un mensaje y devuelve informacion de utilidad a traves de la terminal del servidor
+* OK -> Devuelve el fichero pedido ademas de un 200 OK
+* NOT_OK -> Se activa cuando un recurso no puede ser encontrado, devuelve un fichero "error.html" junto con un status 404
+* print_info_req -> Se activa cada vez que llega un mensaje y devuelve informacion de utilidad a traves de la terminal del servidor
