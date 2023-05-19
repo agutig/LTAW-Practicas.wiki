@@ -45,10 +45,19 @@ estaticos donde se situan las paginas de los productos
 * samsung.html
 * xiaomi.html
 
-Estas vistas html presentan un codigo y estilo comun ya que estas paginas siguen la misma estructura, siendo especialmente desafiante a la hora de gestionar el carrusel de fotos pues a traves de codigo es necesario manejar las distintas urls asociadas a las imagenes manejadas. El truco consiste en utilizar una estructura de datos solida que te permita manipular los nombres del fichero con sencillez, siendo el caso de esta paractica:
+Estas vistas html presentan un codigo y estilo comun (product_page.js y .css) ya que estas paginas siguen la misma estructura, siendo especialmente desafiante a la hora de gestionar el carrusel de fotos pues a traves de codigo es necesario manejar las distintas urls asociadas a las imagenes manejadas. El truco consiste en utilizar una estructura de datos solida que te permita manipular los nombres del fichero con sencillez, siendo el caso de esta paractica:
 
                                                      mv_marca_producto_NumeroImagen
 
 Esto se puede ver en diversos archivos de P1/images
 
-![](./p1/wiki/f1.png)
+                              ![](https://github.com/agutig/LTAW-Practicas/blob/main/P1/wiki/f1.png)
+
+El resto del codigo simplemente escucha cuando los botones del carrusel son apretador para aumentar o disminuir el "numeroImagen" de la foto e ir rotandolas.
+
+## Back-end
+Esta realizado con Node.js y escucha en el puerto 9000. Todo su codigo esta situado en el archivo tienda.js y consta de tres funciones basicas que ayudan a mantener el codigo limpio.
+
+*OK -> Devuelve el fichero pedido ademas de un 200 OK
+*NOT_OK -> Se activa cuando un recurso no puede ser encontrado, devuelve un fichero "error.html" junto con un status 404
+*print_info_req -> Se activa cada vez que llega un mensaje y devuelve informacion de utilidad a traves de la terminal del servidor
