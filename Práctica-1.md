@@ -51,7 +51,7 @@ Estas vistas html presentan un codigo y estilo comun (product_page.js y .css) ya
 
 Esto se puede ver en diversos archivos de P1/images
 
-                              ![](https://github.com/agutig/LTAW-Practicas/blob/main/P1/wiki/f1.png)
+![](https://github.com/agutig/LTAW-Practicas/blob/main/P1/wiki/f1.png)
 
 El resto del codigo simplemente escucha cuando los botones del carrusel son apretador para aumentar o disminuir el "numeroImagen" de la foto e ir rotandolas.
 
