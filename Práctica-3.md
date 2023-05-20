@@ -1,5 +1,5 @@
 # TODO
-
+![](https://github.com/agutig/LTAW-Practicas/blob/main/P3/wiki/f1.png)
 # Introducción
 Esta practica consiste en la realizacion de un chat general accesible desde la web, para ello, se hace uso de un servidor backend que actua como intermediario utilizando la tecnologia websocket. Posteriormente, esta práctica será expandida en la [Pŕactica 4](https://github.com/agutig/LTAW-Practicas/wiki/Pr%C3%A1ctica-4) añadiendole una interfaz de usuario a la parte del servidor.
 
