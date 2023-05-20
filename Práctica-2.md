@@ -5,7 +5,7 @@ En esta práctica se pide que se realice una extension de la [Pŕactica 1](https
 
 
 #### Mejoras
-- Se mantienen todas las mejoras esteticas de la p1
+- Se mantienen todas las mejoras de la p1
 
 - Se ha alargado el numero de productos en la web hasta 12
 
