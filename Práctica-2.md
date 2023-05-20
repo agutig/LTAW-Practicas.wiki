@@ -1,5 +1,5 @@
 # TODO
-
+![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/f1.png)
 # Intro
 En esta práctica se pide que se realice una extension de la [Pŕactica 1](https://github.com/agutig/LTAW-Practicas/wiki/Pr%C3%A1ctica-1) en la que se pide que se incorporen una base de datos que contenga registrados los productos de la tienda, un sistema de sesion de usuarios que les permita realizar pedidos y una barra de busqueda de los productos que realice sugerencias.
 
