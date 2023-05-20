@@ -11,7 +11,7 @@ En esta práctica se pide que se realice una extension de la [Pŕactica 1](https
 
 - Al hacer click en las sugerencias puedes ir diectamente a la pagina de producto
 
-- La barra de busqueda y el footer siguen una estructura de componentes reutilizables
+- La barra de busqueda y el footer siguen una estructura de componentes reutilizables, esto permite que puedan ser reutilizados en todas las vistas con sencillez.
 
 - La barra de busqueda funciona tambien en el header del la pagina del producto, la cesta de la compra y el perfil del usuario
 
