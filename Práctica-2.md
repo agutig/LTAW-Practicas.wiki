@@ -29,7 +29,17 @@
     - La pagina de producto tiene un contador de stock que se va reduciendo segun va añadiendo productos al carrito,
       si tienes cookies de ese producto se tienen en cuenta.
 
-#Manual de usuario
+# Manual de usuario
 
+## Descarga del codigo e inicio de la aplicacion
+Para poder abrir la aplicacion, primero deberás descargarte el siguiente software/codigo:
+
+1. Instala nodejs en tu ordenador, puedes hacerlo a traves del siguiente [enlace](https://nodejs.org/es)
+
+2. Descarga la carpeta P1 del repositorio en local, abre una terminal en ella y escribe "node tienda.js". Esto abrirá el servidor.
+
+3. Por ultimo, puedes acceder a la aplicacion introduciendo en cualquier navegador moderno (Chrome,Firefox,etc...) la URL: http://localhost:9000/
+
+## Demostracion de las diversas caracteristicas de la web
 
 #Documentación técnica
