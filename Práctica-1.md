@@ -42,25 +42,25 @@ Para poder abrir la aplicacion, primero deberás descargarte el siguiente softwa
 
 ## Demostracion de las diversas caracteristicas de la web
 Una vez introducimos la url, se iniciará una animacion estética que ira progresivamente mostrando los elementos de la vista, tras unos pocos segundos obtendremos la siguiente pantalla de inicio:
-![](https://github.com/agutig/LTAW-Practicas/blob/main/P1/f2.png)
+![](https://github.com/agutig/LTAW-Practicas/blob/main/P1/wiki/f2.png)
 
 En ella podemos localizar:
-*Un header, el cual presenta varios botones ("Inicio, "alta gama", "mid range"...). Todos los botones al pulsarlos llevan a una pagina de error 404 excepto por el boton de "inicio" y el logotipo que al pulsarlos llevan al recurso raiz.
+* Un header, el cual presenta varios botones ("Inicio, "alta gama", "mid range"...). Todos los botones al pulsarlos llevan a una pagina de error 404 excepto por el boton de "inicio" y el logotipo que al pulsarlos llevan al recurso raiz.
 
-![](https://github.com/agutig/LTAW-Practicas/blob/main/P1/f3.png)
+![](https://github.com/agutig/LTAW-Practicas/blob/main/P1/wiki/f3.png)
 
-*Los cuatro productos principales junto con un boton "saber mas", que al pulsarlo nos llevará a la pagina estática correspondiente.Todos los productos tienen su propia pagina de producto excepto "OPPO Find N2 FLip", que esta pensado para forzar un error 404 en la web. En el siguiente gif se muestra todo el ciclo de vida de la aplicacion desde el recurso raiz:
+* Los cuatro productos principales junto con un boton "saber mas", que al pulsarlo nos llevará a la pagina estática correspondiente.Todos los productos tienen su propia pagina de producto excepto "OPPO Find N2 FLip", que esta pensado para forzar un error 404 en la web. En el siguiente gif se muestra todo el ciclo de vida de la aplicacion desde el recurso raiz:
 
-![](https://github.com/agutig/LTAW-Practicas/blob/main/P1/g1.gif)
+![](https://github.com/agutig/LTAW-Practicas/blob/main/P1/wiki/g1.gif)
 
 Adicionalmente, la pagina principal cuenta con otros añadidos esteticos con la finalidad de darle un mayor realismo a la web. Haciendo scroll, y con una animacion de desvanecimiento, iran apareciendo un selector de productos por categorias y una seccion de reviews en carrusel que, bien van cambiando solas, o bien el usuario puede pasar de unas a otras. Esto se puede ver respresentado en el siguiente gif
 
-![](https://github.com/agutig/LTAW-Practicas/blob/main/P1/g2.gif)
+![](https://github.com/agutig/LTAW-Practicas/blob/main/P1/wiki/g2.gif)
 
 
 Por ultimo, la web tiene una puerta trasera al solicitar el recurso "/ls", que nos devuelve la estructura del directorio en el que esta situado el server.
 
-![](https://github.com/agutig/LTAW-Practicas/blob/main/P1/f4.png)
+![](https://github.com/agutig/LTAW-Practicas/blob/main/P1/wiki/f4.png)
 
 
 # Documentación técnica
