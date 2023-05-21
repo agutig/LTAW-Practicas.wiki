@@ -56,7 +56,9 @@ De manera similar a la practica anterior, al cargar el recurso raiz aparece tras
 
 Desde la barra de busqueda, podremos buscar productos que nos interesen. Segun vayamos escribiendo los productos empezarán a surgirnos recomendaciones.
 Como se puede ver en el siguiente video, existen 4 comportamientos de la barra de buqueda:
+
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/g2.gif)
+
 * Se reciben varias sugerencias, se pulsa sobre una --> Se va a la pagina de producto directamente
 * Se reciben varias sugerencias, se pulsa el boton lupa --> Se va una pagina intermedia con los resultados
 * Se recibe solo una sugerencia, si se pulsa la lupa --> Se va directamente a la pagina de producto
@@ -64,8 +66,8 @@ Como se puede ver en el siguiente video, existen 4 comportamientos de la barra d
 
 Como se puede ver, la barra de busqueda funciona en todas las vistas en las que se encuentra. Tambien, cabe destacar que se puede realizar una busqueda por **categoria** pulsando los distintos botones localizados en el subheader , y en el apartado de categorias de la pagina principal.
 
-![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f2.gif)
-![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f3.gif)
+![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f2.png)
+![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f3.png)
 
 
 
