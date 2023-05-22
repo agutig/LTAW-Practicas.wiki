@@ -69,6 +69,16 @@ Como se puede ver, la barra de busqueda funciona en todas las vistas en las que 
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f2.png)
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f3.png)
 
+Una vez explicado el mecanismo de busqueda se puede pasar a la compra de los distintos productos y la realizacion de pedidos. Si intentamos realizar un pedido sin mas, ¡el carrito nos alertará de que no hemos iniciado sesion! (como se puede ver en el siguiente gif).
+
+![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/g3.gif)
+
+Para iniciar sesión, podemos acceder a una pagina login pulsando en el boton "login" en el header, necesitaremos un nombre y contraseña por lo que hay que utilizar cualquiera de las siguientes propuestas.
+
+* Nombre: guti contraseña: password
+* Nombre: root contraseña: root
+ 
+
 
 
 #Documentación técnica
