@@ -44,6 +44,11 @@ Al iniciar sesion, nos encontraremos con una interfaz de usuario que por defecto
 A medida que otros usuarios se vayan conectando, estos apareceran en la barra lateral. Podremos comunicarnos con ellos tanto de manera grupal (por el grupo general) o de manera privada como se muestra en el siguiente video.
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P3/wiki/g1.gif)
 
+Cabe destacar pequeños detalles como:
+* Existe un aviso de mensajes no leidos al lado del chat correspondiente que desaparece cuando entras en el chat.
+* Se puede utilizar la tecla "enter" para mandar el mensaje mas rápido sin tener que pulsar el boton 
+
+
 Por supuesto, el servidor nos avisará por el chat general no solo cuando un usuario se conecte sino también cuando estos se desconecten.
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P3/wiki/f8.png)
 
@@ -60,6 +65,17 @@ Como se puede comprobar, esta informacion es completamente invisible a los usuar
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P3/wiki/f6.png)
 
 * El usuario esta solo en la comunicacion, el mensaje de /list cambia
-![](https://github.com/agutig/LTAW-Practicas/blob/main/P3/wiki/f6.png)
+![](https://github.com/agutig/LTAW-Practicas/blob/main/P3/wiki/f7.png)
+
+En el lado del servidor, tambien podemos encontrar un apartado gráfico que muestra los distintos mensajes recibidos con colores:
+
+* Mensajes de conexion y desconexion de usuarios.
+![](https://github.com/agutig/LTAW-Practicas/blob/main/P3/wiki/f9.png)
+
+* Mensajes al chat general.
+![](https://github.com/agutig/LTAW-Practicas/blob/main/P3/wiki/f10.png)
+
+* Mensajes privados entre usuarios (El contenido se censura por privacidad)
+![](https://github.com/agutig/LTAW-Practicas/blob/main/P3/wiki/f11.png)
 
 # Documentación técnica
