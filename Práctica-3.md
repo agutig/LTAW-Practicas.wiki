@@ -70,12 +70,15 @@ Como se puede comprobar, esta informacion es completamente invisible a los usuar
 En el lado del servidor, tambien podemos encontrar un apartado gráfico que muestra los distintos mensajes recibidos con colores:
 
 * Mensajes de conexion y desconexion de usuarios.
+
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P3/wiki/f9.png)
 
 * Mensajes al chat general.
+
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P3/wiki/f10.png)
 
 * Mensajes privados entre usuarios (El contenido se censura por privacidad)
+
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P3/wiki/f11.png)
 
 # Documentación técnica
