@@ -75,9 +75,14 @@ Una vez explicado el mecanismo de busqueda se puede pasar a la compra de los dis
 
 Para iniciar sesión, podemos acceder a una pagina login pulsando en el boton "login" en el header, necesitaremos un nombre y contraseña por lo que hay que utilizar cualquiera de las siguientes propuestas.
 
-* Nombre: guti contraseña: password
-* Nombre: root contraseña: root
+* Nombre: guti    || contraseña: password
+* Nombre: root    || contraseña: root
+* Nombre: jbalvin || contraseña: jbalvinMejorQueMaluma
+* Nombre: deltoro || contraseña: pinocho
  
+![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/g4.gif)
+
+Una vez iniciado sesión, el usuario podrá recuperar su carrito actual y terminar la compra que desea. La pagina del carrito habrá cambiado y ahora nos permite hacer ajustes en las cantidades del pedido siempre y cuando el stock maximo del producto lo permita (por ejemplo, solo hay dos unidades de xiaomi y no nos deja comprar más). Tambien se le pedirá que introduzca dirección y tarjeta de crédito como requisito indispensable para poder finalizar la compra correctamente. Cabe subrayar que como mejora, se ha añadido una funcion boton "X" que permite eliminar los productos del carrito.
 
 
 
