@@ -1,6 +1,7 @@
 # TODO
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P4/wiki/f1.png)
-#Introducción
+
+# Introducción
 En esta práctica se pide al usuario dotar al servidor de la P3 de una interfaz de usuario a traves de una aplicacion de escritorio realizado con el framework "electron.js"
 
 # Manual de usuario
