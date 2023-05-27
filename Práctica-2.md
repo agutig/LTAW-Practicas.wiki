@@ -182,7 +182,7 @@ De esta manera, posteriormente se puede gestionar la vista del carrito separánd
 
     ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f5.png)
 
-Luego en la funcion, se leen ambos archivos html y se modífican dinámicamente reemplazando la información correspondiente o insertando dinamicamente mas elementos html definidos en javascript:
+     Luego en la funcion, se leen ambos archivos html y se modífican dinámicamente reemplazando la información correspondiente o insertando dinamicamente mas elementos html definidos en javascript.
  
     ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f7.png)
 
@@ -194,9 +194,10 @@ Luego en la funcion, se leen ambos archivos html y se modífican dinámicamente 
 
     ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f9.png)
 
-    * manageMain: Manejan los datos página principal, 
+    * manageMain: Manejan los datos página principal
 
     ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f10.png)
 
     * manageProductData:
+
     ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f11.png)
