@@ -221,8 +221,8 @@ Además, como habrás podido comprobar, todas las vistas presentan las siguiente
 
 Esto se debe a que el header y el footer también siguen una estructura de componentes reutilizables que son inyectados en todas las vistas. Su html (searchbar.html , footer.html)  es leído de manera sincrona nada mas iniciar el server y es almacenado en las constantes SEARCHBAR y FOOTER. El codigo especialmente maneja la información relativa al header ya que su apariencia y funcionalidad debe cambiar segun el estado de la sesión del usuario ,ademas de mantenerse funcional en todas las vistas, ya que lo contienen. La complejidad del header hace que su estructura de componente vaya mas allá de su estructura html y tambien presente un código js propio y separado en un fichero aparte (searchbar.js).Esta arquitectura permite que el header sea completamente funcional en todas las vistas facilitando su desarrollo al ser reutilizable y no tener que ser introducido a meno. A continuación muestro tanto su estructura html.
 
-    ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f12.png)
-    ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f13.png)
-    ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f14.png)
+![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f12.png)
+![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f13.png)
+![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f14.png)
 
 
