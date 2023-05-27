@@ -186,18 +186,18 @@ De esta manera, posteriormente se puede gestionar la vista del carrito separánd
  
     ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f7.png)
 
-    * manageProfilePage: Maneja la pagina de usuario, cargando sus datos personales y los diversos pedidos desde la base de datos.
+    * manageProfilePage: Maneja la pagina de usuario (profile.html), cargando sus datos personales y ademas gestiona los diversos pedidos desde la base de datos introduciendolos como componentes inyectables del archivo "orderTemplates.html" .
 
      ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f8.png)
 
-    * manageSearchPage: Manejan los datos de la pagina intermedia de busqueda, actualizandola con los resultados y sugerencias a los inputs del usuario.
+    * manageSearchPage: Manejan los datos de la pagina intermedia de busqueda, actualizandola con los resultados y sugerencias a los inputs del usuario. Principalmente gestiona dos tipos de vistas: Cuando la busqueda coincide con algun producto y cuando no.
 
     ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f9.png)
 
-    * manageMain: Manejan los datos página principal
+    * manageMain: Manejan los datos página principal (index.html), especialmente los bloques de los 12 divs que contienen a los 12 productos ya que su informacion (Nombre del producto, slogan , imagen e id) son cargados desde la base de datos
 
     ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f10.png)
 
-    * manageProductData:
+    * manageProductData: Maneja la vista de los diversos productos cogiendo el html "product.html" y reemplazando la informacion correspondiente con los datos de producto asociados, extraidos de la base de datos. Tambien, a traves de las cookies, es capaz de reservar una cantidad de stock para ser comprado cuando esta presente en el carrito, impidiendo asi comprar más de las unidades necesarias. La reserva de stock se reinicia si se eliminan productos del carrito.
 
     ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f11.png)
