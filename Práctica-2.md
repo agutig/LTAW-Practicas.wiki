@@ -154,6 +154,15 @@ Como se ha explicado anteriormente, aunque tienda pueda aparentar que tiene much
     </pre>
 
  
+    Se presentán dos cookies, una para gestionar la sesion a través del nombre de usuario y una segunda opcional que guarda los productos y cantidades que se estan almacenado en el carrito. Ambas separadas por un espacio, ejemplo: 
+
+                                                      `userName=root; cart=2_3:6_1`
+
+   La cookie del carrito (cart) almacena los productos siguiendo la estructura:
+
+                      `id del producto 1 _  cantidad del producto : id del producto 2 _  cantidad del producto ...`
+
+De esta manera, posteriormente se puede gestionar la vista del carrito separándo la información de cada producto con ":" , volver a realizar una separación con "_"  y finalmente indentificar el producto y stock existosamente.
 
   * Funciones de acceso a la base de datos: Funciones varias que a traves de la informacion obtenida en la petición hacen consultas a la base de datos y responden en forma de estructura.
 
