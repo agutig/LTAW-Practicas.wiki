@@ -92,6 +92,8 @@ Por ultimo, se presenta el siguiente gif mostrando un flujo de uso de la tienda 
 
 # Documentación técnica
 
+Coge aire...
+
 A diferencia de la P1, el peso tecnico de la aplicacion recae en el back ya que destaca por tener que gestionar la gran cantidad de peticiones AJAX de los usuarios, manejar en tiempo real la base de datos (representada con un JSON) y manejar las correspondientes vistas a traves de HTML inyectable. Empezemos explicando el directorio:
 
 * "front" : Es una carpeta que contiene todo el contenido accesible por el cliente, destacando los html de las distintas vistas, su corresponiente codigo  y estilo (subcarpetas code y style) e imagenes. En general, los html en esta carpeta destacan por ser "minimalistas" y aparentemente sin sentido, pero esto se debe a que presentan una arquitectura de html dinámico manejado *principalmente* por el servidor (Hay excepciones que estos elementos dinamicos son majeados desde el front).
@@ -104,10 +106,11 @@ A diferencia de la P1, el peso tecnico de la aplicacion recae en el back ya que 
   * cliente --> { "userName" , "password" , "name" , "email" , "image", "cart", "review" , "pedidos":[ {productos:[[]] , dta:{direccion ,card, user} }} 
 
 
-## tienda.js 
+## Back-end (tienda.js) 
 Como se ha explicado anteriormente, aunque tienda pueda aparentar que tiene muchas funciones distintas, principalmente se basa en tres tipos de bloques de codigo:
 
 * Punto de escucha: El servidor escuchará distintas URL con peticiones especificas realizadas por el usuario. Estas pueden ser desde páginas dinamicas que requieran la intervención del server o peticiones AJAX. También, se ha mantenido un punto de escucha automatico para archivos estáticos como se hizo en la p1. En la siguiente foto muestro algunos ejemplos (no estan todos)
+
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f4.png)
 
     A su vez, estas dos péticiones se dividen en dos tipos:
@@ -226,3 +229,34 @@ Esto se debe a que el header y el footer también siguen una estructura de compo
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f14.png)
 
 
+## FRONT-END
+El front end principalmente se caracteriza por realizar peticiones AJAX al servidor y manejar la respuesta de forma adecuada, llevando a otras vistas. modificando/insertando los elementos html, etc... Todo se maneja desde los archivos js en el lado del cliente que podemos encontrar en la carpeta front>code:
+
+* index.js: Maneja la pagina principal. Es símilar al explicado en la práctica 1.
+* login.js: Contiene una única función encargada de enviar al servidor los datos de login del usuario a través de una petición AJAX POST
+* cart.js: Maneja las funciones asociadas a la vista carrito entre las cuales se encuentran:
+ 
+    * loadDOMdata: función que se encarga de actualizar las referencias a los distintos objetos contenidos en el DOM, es llamada cuando la página añade/elimina distintas componentes del html. Simplemente evita errores menores
+
+    * updateTotal: Actualiza el precio total a pagar segun se maneja el stock de los productos desde la página
+
+    * deleteProduct: Realiza una peticion Ajax al servidor con el fin de actualizar la cookie del carrito y eliminar el producto de ella. Tambien elimina el codigo html asociado al componente producto a eliminar.
+
+     *sendPurchase: Maneja toda la acción de realizar la compra, desde forzar al usuario a introducir todos los datos correctamente, enviar la petición AJAX, mostrar al usuario la correspondiente respuesta.
+
+* product_page.js: Es el código js asociado a la página de producto. Contiene diversas funciones relacionadas con el manejo del carrusel de fotos como se explicó en la wiki de la P1 y también presenta una funcion "buyButton" que envia una petición AJAX con el fin de que el servidor actualice las cookies de carrito con el nuevo stock del producto comprado. Esto es especialmente importante ya que al hacer esto, reserva ese stock hasta que libere eliminando el producto en la vista carrito o se realice la compra y actualice la base de datos.
+
+* profile.js: Contiene una única y pequeña función asociada al boton "cerrar sesión" que envia una peticion AJAX al usuario con el fin de cerrar la sesión del usuario a traves de actualizar las cookeies de userName.
+
+
+* searchbar.js: Contiene dos funciones principales relacionadas con la barra de busqueda:
+
+    * searchPreview: Es una funcion asociada a el evento de cambio de la barra y se encarga de realizar peticiones AJAX al servidor cada vez que el usuario escriba algo con mas de tres carácteres. El servidor responderá con un JSON con una lista de los nombres e id de los productos relacionados con esa busqueda (comparando el nombre) . Finalmente, esta función gestiona la respuesta inyectando código html (botones) que muestre las sugerencias al usuario debajo de la barra de busqueda.
+
+    * productSearch: Se activa cuando el usuario clickea el boton lupa, realizando asi una petición ajax al servidor que busca los productos correspondientes. Dependiendo de la respuesta se maneja dos comportamientos: Te lleva a la pagina intermedia de búsqueda y te muestra los resultados o solo hay un resultado posible por lo que te lleva directamente a su página de producto.
+
+
+Se que ha tenido que ser duro leer toda esta documentación técnica pero lo he intentado cubrir todo de la manera mas amena 😅
+
+
+ 
