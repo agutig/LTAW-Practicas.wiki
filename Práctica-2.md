@@ -1,4 +1,4 @@
-# TODO
+
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f1.png)
 # Intro
 En esta práctica se pide que se realice una extension de la [Pŕactica 1](https://github.com/agutig/LTAW-Practicas/wiki/Pr%C3%A1ctica-1) en la que se pide que se incorporen una base de datos que contenga registrados los productos de la tienda, un sistema de sesion de usuarios que les permita realizar pedidos y una barra de busqueda de los productos que realice sugerencias.
@@ -173,4 +173,24 @@ De esta manera, posteriormente se puede gestionar la vista del carrito separánd
       * findProductById: Localiza un producto por su ID y devuelve todos sus datos
       * checkIDExists: Devuelve un booleano indicando si el producto que se busca (por id) existe en la base de datos.
 
+
+* Funciones de manejo de vistas: Estas funciones son llamadas cuando el usuario quiere acceder a una vista y sus datos tienen que ser cargados dinámicamente. Se caracterizan por manejar el HTML en formato "plantilla" localizados en la carpeta "front" e inyectarles código html de acuerdo a los datos  enviados en la petición. De este tipo de funciones destacan:
+
+    * manageCart (Asincrona): Maneja la vista del carrito "cart.html", inyectando como componentes html cargados desde "cartProduct.html", los distintos productos.A continuación muestro el codigo de ambos archivos html, junto con un ejemplo de las componentes inyectadas.
+
+    ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f6.png)
+
+    ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f5.png)
+
+Luego en la funcion, se leen ambos archivos html y se modífican dinámicamente reemplazando la información correspondiente o insertando dinamicamente mas elementos html definidos en javascript:
+ 
+    ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f7.png)
+
+    * manageProfilePage: Maneja la pagina de usuario, cargando sus datos personales y los diversos pedidos desde la base de datos.
+
+    * manageSearchPage: Manejan los datos de la pagina intermedia de busqueda, actualizandola con los resultados y sugerencias a los inputs del usuario.
+
+    * manageMain: Manejan los datos página principal, 
+
+    * manageProductData:
  
