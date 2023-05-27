@@ -89,5 +89,57 @@ El resto del codigo simplemente escucha cuando los botones del carrusel son apre
 Esta realizado con Node.js y escucha en el puerto 9000. Todo su codigo esta situado en el archivo tienda.js y consta de tres funciones basicas que ayudan a mantener el codigo limpio.
 
 * OK -> Devuelve el fichero pedido ademas de un 200 OK
+
+<pre>
+<code>
+function OK(res,data){
+    res.statusCode = 200;
+    res.statusMessage = "OK"
+    res.write(data);
+    res.end();
+    console.log("    200 OK")
+}
+</code>
+</pre>
+
 * NOT_OK -> Se activa cuando un recurso no puede ser encontrado, devuelve un fichero "error.html" junto con un status 404
+
+<pre>
+<code>
+function NOT_OK(res){
+  res.statusCode = 404;
+  res.statusMessage = "Not Found"
+  res.setHeader('Content-Type','text/html');
+  fs.readFile('error.html', (err, data) => { if(!err){
+    res.write(data)
+    res.end();
+    console.log("    Error 404 NOT FOUND")
+  }});
+  
+</code>
+</pre>
+
 * print_info_req -> Se activa cada vez que llega un mensaje y devuelve informacion de utilidad a traves de la terminal del servidor
+
+<pre>
+<code>
+function print_info_req(req) {
+  console.log("");
+  console.log("Mensaje de solicitud");
+  console.log("====================");
+  console.log("Método: " + req.method);
+  console.log("Recurso: " + req.url);
+  console.log("Version: " + req.httpVersion)
+  console.log("Cabeceras: ");
+
+  for (hname in req.headers)
+    console.log(`  * ${hname}: ${req.headers[hname]}`);
+
+  const myURL = new URL(req.url, 'http://' + req.headers['host']);
+  console.log("URL completa: " + myURL.href);
+  console.log("  Ruta: " + myURL.pathname);
+
+  return myURL
+}
+</code>
+</pre>
