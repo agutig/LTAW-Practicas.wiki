@@ -107,12 +107,15 @@ A diferencia de la P1, el peso tecnico de la aplicacion recae en el back ya que 
 ## tienda.js 
 Como se ha explicado anteriormente, aunque tienda pueda aparentar que tiene muchas funciones distintas, principalmente se basa en tres tipos de bloques de codigo:
 
-* Punto de escucha: El servidor escuchará distintas URL con peticiones especificas realizadas por el usuario. Estas pueden ser desde páginas dinamicas que requieran la intervención del server o peticiones AJAX. También, se ha mantenido un punto de escucha automatico para archivos estáticos como se hizo en la p1.
+* Punto de escucha: El servidor escuchará distintas URL con peticiones especificas realizadas por el usuario. Estas pueden ser desde páginas dinamicas que requieran la intervención del server o peticiones AJAX. También, se ha mantenido un punto de escucha automatico para archivos estáticos como se hizo en la p1. En la siguiente foto muestro algunos ejemplos (no estan todos)
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f4.png)
 
     A su vez, estas dos péticiones se dividen en dos tipos:
      * Utilizan un método GET: Para peticiones de paginas con html dinámico (página de inicio, producto, carrito...) y peticiones AJAX simples cuya información se puede pasar a través de los parámetros de la URL porque no ocupan mucho o no son datos sensibles (Barra de busqueda)
 
      * Utilizan el método POST: Para comunicaciones desde el cliente al servidor que contienen gran cantidad de datos y son pasados en formato JSON (por ejemplo /purchase a la hora de realizar la compra) o son datos sensibles que por protección NO deberían ir en la URL (por ejemplo, el envio de datos de log in)
+
+    Dentro de estos puntos de escucha, se analizará y procesará la información de las distintas peticiones realizadas por los clientes a traves de las funciones de manejo de datos, y en caso de necesitar ser utilizada en una vista dinamica del html, se utilizrá esta información para modificar el html antes de ser respondido al usuario.
+
 
  
