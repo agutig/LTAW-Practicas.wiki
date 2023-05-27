@@ -188,9 +188,15 @@ Luego en la funcion, se leen ambos archivos html y se modífican dinámicamente 
 
     * manageProfilePage: Maneja la pagina de usuario, cargando sus datos personales y los diversos pedidos desde la base de datos.
 
+     ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f8.png)
+
     * manageSearchPage: Manejan los datos de la pagina intermedia de busqueda, actualizandola con los resultados y sugerencias a los inputs del usuario.
+
+    ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f9.png)
 
     * manageMain: Manejan los datos página principal, 
 
+    ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f10.png)
+
     * manageProductData:
- 
+    ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f11.png)
