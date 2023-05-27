@@ -178,7 +178,8 @@ De esta manera, posteriormente se puede gestionar la vista del carrito separánd
 
     * manageCart (Asincrona): Maneja la vista del carrito "cart.html", inyectando como componentes html cargados desde "cartProduct.html", los distintos productos.A continuación muestro el codigo de ambos archivos html, junto con un ejemplo de las componentes inyectadas.
 
-    ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f6.png)
+    ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f6.png)   
+    ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f6_2.png)
 
     ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f5.png)
 
@@ -201,3 +202,27 @@ De esta manera, posteriormente se puede gestionar la vista del carrito separánd
     * manageProductData: Maneja la vista de los diversos productos cogiendo el html "product.html" y reemplazando la informacion correspondiente con los datos de producto asociados, extraidos de la base de datos. Tambien, a traves de las cookies, es capaz de reservar una cantidad de stock para ser comprado cuando esta presente en el carrito, impidiendo asi comprar más de las unidades necesarias. La reserva de stock se reinicia si se eliminan productos del carrito.
 
     ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f11.png)
+
+
+Además, como habrás podido comprobar, todas las vistas presentan las siguientes líneas de codigo. 
+
+<pre>
+<code>
+  data = data.toString()
+  data = data.replace("<!--INSERTSEARCHBAR-->",SEARCHBAR);
+  data = data.replace("<!--INSERTFOOTER-->",FOOTER);
+  if(cookies['userName'] != null){
+    data = data.replace("Log in",cookies['userName']);
+    data = data.replace("login.html", "profile.html");
+  }
+</code>
+<pre>
+
+
+Esto se debe a que el header y el footer también siguen una estructura de componentes reutilizables que son inyectados en todas las vistas. Su html (searchbar.html , footer.html)  es leído de manera sincrona nada mas iniciar el server y es almacenado en las constantes SEARCHBAR y FOOTER. El codigo especialmente maneja la información relativa al header ya que su apariencia y funcionalidad debe cambiar segun el estado de la sesión del usuario ,ademas de mantenerse funcional en todas las vistas, ya que lo contienen. La complejidad del header hace que su estructura de componente vaya mas allá de su estructura html y tambien presente un código js propio y separado en un fichero aparte (searchbar.js).Esta arquitectura permite que el header sea completamente funcional en todas las vistas facilitando su desarrollo al ser reutilizable y no tener que ser introducido a meno. A continuación muestro tanto su estructura html.
+
+    ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f12.png)
+    ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f13.png)
+    ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f14.png)
+
+
