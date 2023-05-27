@@ -90,4 +90,29 @@ Por ultimo, se presenta el siguiente gif mostrando un flujo de uso de la tienda 
 
 ¡Te envito a que te descargues el codigo y lo pruebes tu mismx! La pagina esta llena de pequeños detalles y secretos que harán tu experiencia mas amena. Como por ejemplo: Tanto en la base de datos como en main, se puede ver que JBalvin afirma haber comprado todo el stock de un movil. Si inicias sesion con su cuenta, puedes ver el pedido de verdad.
 
-#Documentación técnica
+# Documentación técnica
+
+A diferencia de la P1, el peso tecnico de la aplicacion recae en el back ya que destaca por tener que gestionar la gran cantidad de peticiones AJAX de los usuarios, manejar en tiempo real la base de datos (representada con un JSON) y manejar las correspondientes vistas a traves de HTML inyectable. Empezemos explicando el directorio:
+
+* "front" : Es una carpeta que contiene todo el contenido accesible por el cliente, destacando los html de las distintas vistas, su corresponiente codigo  y estilo (subcarpetas code y style) e imagenes. En general, los html en esta carpeta destacan por ser "minimalistas" y aparentemente sin sentido, pero esto se debe a que presentan una arquitectura de html dinámico manejado *principalmente* por el servidor (Hay excepciones que estos elementos dinamicos son majeados desde el front).
+
+* "tienda.js" : Es el fichero javascript que contiene el codigo del servidor. Destaca por tener tres tipos de funciones distintas: Puntos de escucha a urls, manejadores de datos y manejadores de vistas. Estos serán explicados y desglosados posteriormente.
+
+* "tienda.json": Es un fichero JSON que hace funciones de base de datos. Este es leido (de manera sincrona) desde el servidor nada mas iniciar y contiene la informacion relativa a los distintos productos (array products) y a los clientes (array clients). Cada array esta formado principalmente por objetos del tipo producto o cliente respectivamente que siguien la siguiente estructura:
+
+  * product --> { "name" , "id" , "category" , "marca" , "stock", "slogan", "descripcion" , "characteristics" , "img":[]}   
+  * cliente --> { "userName" , "password" , "name" , "email" , "image", "cart", "review" , "pedidos":[ {productos:[[]] , dta:{direccion ,card, user} }} 
+
+
+## tienda.js 
+Como se ha explicado anteriormente, aunque tienda pueda aparentar que tiene muchas funciones distintas, principalmente se basa en tres tipos de bloques de codigo:
+
+* Punto de escucha: El servidor escuchará distintas URL con peticiones especificas realizadas por el usuario. Estas pueden ser desde páginas dinamicas que requieran la intervención del server o peticiones AJAX. También, se ha mantenido un punto de escucha automatico para archivos estáticos como se hizo en la p1.
+![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f4.png)
+
+    A su vez, estas dos péticiones se dividen en dos tipos:
+     * Utilizan un método GET: Para peticiones de paginas con html dinámico (página de inicio, producto, carrito...) y peticiones AJAX simples cuya información se puede pasar a través de los parámetros de la URL porque no ocupan mucho o no son datos sensibles (Barra de busqueda)
+
+     * Utilizan el método POST: Para comunicaciones desde el cliente al servidor que contienen gran cantidad de datos y son pasados en formato JSON (por ejemplo /purchase a la hora de realizar la compra) o son datos sensibles que por protección NO deberían ir en la URL (por ejemplo, el envio de datos de log in)
+
+ 
