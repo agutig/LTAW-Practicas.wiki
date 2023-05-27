@@ -117,5 +117,51 @@ Como se ha explicado anteriormente, aunque tienda pueda aparentar que tiene much
 
     Dentro de estos puntos de escucha, se analizará y procesará la información de las distintas peticiones realizadas por los clientes a traves de las funciones de manejo de datos, y en caso de necesitar ser utilizada en una vista dinamica del html, se utilizrá esta información para modificar el html antes de ser respondido al usuario.
 
+* Manejo de datos: Dentro del coódigo de los puntos de escucha, gran parte del código se destina a procesar la peticion (cabeceras, cookies, contenido...) para posteriormente formular una respuesta en forma de texto, html o JSON. Si la petición formulada se puede procesar con sencillez es posible que se escriba todo su código dentro del punto de escucha, sin embargo, lo mas habitual es encontrarlo organizado en funciones específicas que se repiten a lo largo de las distintas peticiones y mantienen el código organizado. Aqui te muestro las más importantes.
+
+   * Acceso a los contenidos de la petición: La peticion contiene la información que el usuario manda al servidor, antes de manejarla hay que extraerla.Para ello, dependiendo de si se ha utilizado un método GET (la iformación esta contenida en la URL) o un POST, utilizaremos:
+
+       * url.searchParams.get(parametro) --> Se utiliza con el GET y busca si en la URL contiene información asociada a un parámetro en concreto.
+
+       * req.on('data', (content)=> { //Código }) --> Se utiliza con el POST,  se encarga de obtener el contenido de la petición y funciona de forma asíncrona ya que a nivel telemático, la información puede ser enviada en varios paquetes. Suelen ser en formato JSON convertido a string, por lo que hay que hacerle una desconversion con "JSON.parse".
+
+
+       * getCookies: Esta función es de clave importancia ya que, en combinacion de "convert2Dic", extrae de la cabecera todas las peticiones y las convierte en formato diccionario (Clave valor) para manejarlas con comodidad.
+
+    <pre>
+    <code>
+    function convert2Dic(params , split){
+      const dict = {};
+      for (let i = 0; i < params.length; i++){
+        param = params[i].split(split)
+        dict[param[0]] = param[1];
+      }
+      return dict
+    }
+
+    function getCookies(req){
+      let cookie = req.headers.cookie
+        if (cookie) {
+          cookie = cookie.replace(/\s/g, "");
+          cookie = cookie.split(";")
+          cookie = convert2Dic(cookie,"=")
+          return cookie
+        }else{
+          return {}
+        }
+      }
+    </code>
+    </pre>
+
+ 
+
+  * Funciones de acceso a la base de datos: Funciones varias que a traves de la informacion obtenida en la petición hacen consultas a la base de datos y responden en forma de estructura.
+
+      * checkUser: Comprueba si las credenciales del usuario (nombre y contraseña son correctos)
+      * findUserByTag: Devuelve todos los datos de un usuario cuando se le pasa su userName
+      * findProduct: Se utiliza en la barra de busqueda, se le pasa un string y devuelve un array con los productos cuyo nombre comienza con ese string.
+      * findProductByCategory: Lo mismo que la función anterior pero realiza una busqueda de productos por categorias y no por nombre.
+      * findProductById: Localiza un producto por su ID y devuelve todos sus datos
+      * checkIDExists: Devuelve un booleano indicando si el producto que se busca (por id) existe en la base de datos.
 
  
