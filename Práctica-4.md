@@ -35,7 +35,7 @@ La aplicación es una ampliación del servidor de la P3 a la que se le añade un
 
 * La aplicación muestra una sección dedicada a como conectarse al server desde el front, mostrando la URL completa o facilitando la conexión a traves del QR:
 
-![](https://github.com/agutig/LTAW-Practicas/blob/main/P4/wiki/g1.gif)
+<img src="https://github.com/agutig/LTAW-Practicas/blob/main/P4/wiki/g1.gif"  width="1000" >
 
 * Tambien cuenta con una sección que muestra los usuarios conectados.
 
@@ -43,13 +43,14 @@ La aplicación es una ampliación del servidor de la P3 a la que se le añade un
 
 * Finalmente, muestra un panel principal que simula el chat del front. En él se recibiran todos los mensajes que lleguen al chat general (los privados entre usuarios no por cuestiones de privacidad).
 
-![](https://github.com/agutig/LTAW-Practicas/blob/main/P4/wiki/f4.png)
+![|50](https://github.com/agutig/LTAW-Practicas/blob/main/P4/wiki/f4.png)
 
 Esta recreación del chat tiene la capacidad de enviar dos tipos de mensajes al chat general. Al pulsar el botón "test", se envía el mensaje "Este es un mensaje de prueba" al chat. Por otro lado, al presionar el otro botón, se envía el contenido escrito en la barra de input al chat.
 
 
-![](https://github.com/agutig/LTAW-Practicas/blob/main/P4/wiki/g2.gif)
+<img src="https://github.com/agutig/LTAW-Practicas/blob/main/P4/wiki/g2.gif"  width="1000" >
 
+Finalmente, y como dato curioso, si se escanea el código QR que da a el icono de la aplicación, este te llevará a mi perfil de github
 
 # Documentación técnica
 
