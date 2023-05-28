@@ -132,8 +132,44 @@ Los mensajes de socket con los que se comunican el cliente y el servidor se hace
 
 Los eventos utilizados en la comunicacion son los siguientes:
 
-* connect
-* connect_login
+* connect: Se utiliza al inicio de de la comunicación, no suele hacer nada mas importante que activar los listeners al resto de eventos ya que las funciones tradicionalmente asociadas a este evento se han movido a "connect_login"
+
+* connect_login: Este evento sustituye en funciones al evento "connect" pero su existencia se debe a la limitacion de que el handover de cambio de HTTP a SOCKET no permite la transmision de información extra entre servidor y el cliente. Esto se tradujó en un problema para gestionar el estado de la sesión del usuario cuya información era almacenada en el cliente desde el login http a el chat socket ya que el primer evento que se activa cuando se hace el cambio a socket viene dado por parte del servidor y no del cliente. Para evitarlo, se ha utilizado este segundo envento que es llamado nada mas se inicia la conexión (utilizando una escucha el evento "connect") emitiendo el nombre de usuario para poder iniciar la conexión correctamente. Este sería el evento desde el cliente.
+
+`
+socket.on("connect", () => {
+  socket.emit('connect_login', USERNAME);
+});  
+`
+
+Y este sería el evento desde el servidor
+
+<pre>
+<code>
+socket.on("connect_login", (msg)=> {
+        console.log('Nueva conexión: '.green + socket.id.blue + ": " + msg.yellow)
+        clients.push({name: msg , id: socket.id})
+        socket.broadcast.emit("message",JSON.stringify(["general","server", "Se ha conectado: " + msg]));
+        io.emit("chatList", JSON.stringify(clients));
+        const fechaActual = new Date();
+        const hora = Number(fechaActual.getHours().toString().padStart(2, '0'));
+        hourMess = ""
+        if (hora > 6 && hora <= 13) {
+            hourMess = "Buenos días ";
+          } else if (hora > 13 && hora < 21) {
+            hourMess = "Buenas tardes ";
+          } else if (hora >= 21 || hora < 6) {
+            hourMess = "Buenas noches ";
+          }
+
+        socket.emit("message", JSON.stringify(["general", "server" ,hourMess + msg + ", bienvenido."]) );
+    });
+
+</code>
+</pre>
+
+
+
 * disconnect
 * message
 
