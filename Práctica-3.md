@@ -88,8 +88,10 @@ El proyecto destaca por utilizar una comunicacion de chats altamente basada en s
 2. Se acepta la conexion, pasa a la vista de CHAT --> Se realiza una petición Http "Handover" para establecer la comunicacion con sockets
 3. El resto de mensajes ya utilizara el protocolo sockets.
 
-## Back-end (server.js)
+
 El servidor ha sido creado utilizando Node.js en combinación con las librerías http (para el manejo de peticiones http) y fs (para la lectura de archivos), además de hacer uso de la librería Express, la cual agiliza el desarrollo y automatización de la aplicación. Ademas, para la comunicación de sockets se utilizará la librería "socket.io". También se ha empleado la biblioteca "colors" para cambiar el color de los logs en la terminal del servidor, mejorando así la interfaz de usuario de manera visual.
+
+En el cliente se ha utilizado la combinacrión de html,css y js para generar y gestionar la interfaz de usuario front.
 
 ### Vista de Log in
 La vista log-in como se mencionó antes, se encarga de gestionar que los nuevos usuarios que se quieran conectar no escojan un nombre de usuario que este siendo usado por otro usuario ni tampoco ninguna combinacion de mayusculas/minusculas de "server", ya que es un nombre reservado. Para esta comunicación previa, se ha decidido utilizar el protocolo HTTP en la url "/login" como se puede ver en el siguiente codigo:
@@ -142,7 +144,7 @@ socket.on("connect", () => {
 });  
 `
 
-Y este sería el evento desde el servidor
+Y este sería el evento desde el servidor, el cual recibe la información de log in y actualiza la información de la lista de usuarios conectados a traves del evento "chatList" y emitiendo un mensaje al chat general informando a los usuarios personalmente. La lista de los usuarios conectados es alamacenado en formato tupla de manera que se contiene [nombreDeUsuario, id] ya que será importante relacionar ambos en eventos futuros.
 
 <pre>
 <code>
@@ -168,14 +170,134 @@ socket.on("connect_login", (msg)=> {
 </code>
 </pre>
 
+* chatList: Este evento es solo emitido desde el lado del servidor y solo es escuchado desde el lado del cliente. Es una comunicación en la que solo se transmite la lista de usuarios conectados cuando se realiza alguna actualización. Cuando se activa este evento en el lado del cliente, este se encarga de actualizar el front de manera que el usuario pueda recibir el feedback en tiempo real.
+
+<pre>
+<code>
+socket.on("chatList", (msg)=>{
+  list = JSON.parse(msg)
+  USERS_LIST = list
+  usersListDiv.innerHTML = "<div class='userChat' id='general' onclick=setState('general') > <p class='userNameUserChat'> General </p>  <p id='unread'></p>  <p class='greenDot'> · </p> </div>"
+  for (let i = 0; i < list.length ; i++) {
+    if (USERNAME != list[i].name){
+      if (CHAT_DATABASE[list[i].id] == undefined){CHAT_DATABASE[list[i].id] = "<div class='invisibleDiv'></div>" }
+      usersListDiv.innerHTML +=  "<div class='userChat' id='"+list[i].id+"' onclick=setState('" + list[i].id + "') > <p class='userNameUserChat'>" + list[i].name+ "</p> <p id='unread'></p> <p class='greenDot'> · </p> </div>"
+    }
+  }
+});
+</code>
+</pre>
 
 
-* disconnect
-* message
+* disconnect: Este evento solo es manejado desde el servidor ya que, al no tener el cliente otra forma de cerrar sesión mas que cerrar la pagina, nunca se le mostraria ningun tipo de feedback. Este evento maneja la lista de clientes activos a traves del evento chatList e informa a los usuarios personalmente a traves de un mensaje en el chat general.
 
-A su vez, no todos los mensajes son re-enviables ya que el servidor esta pensado para que los mensajes que comienzan "/" sean manejados como comandos espaciales y el servidor responda exclusivamente al usuario que le ha prpeh
+<pre>
+<code>
+socket.on('disconnect', function(){
+        console.log('CONEXIÓN TERMINADA CON: '.red  + socket.id.yellow);
+        filtered_clients = []
+        for (let i = 0; i <  clients.length; i++){
+            if (clients[i].id == socket.id){
+                io.emit("message", JSON.stringify([ "general", "server" ,"Se ha desconectado  " + clients[i].name ,"disconect" ,socket.id]));
+            }else{
+                filtered_clients.push(clients[i])
+            }
+
+        }
+        clients = filtered_clients
+        io.emit("chatList", JSON.stringify(clients));
+    });  
+</code>
+</pre>
+
+* message: Este evento es el de mayor importancia ya que todas las comunicaciones de mensajes se realizan a través de este evento, por lo que ha sido necesario generar y manejar una estructura un poco mas compleja y relacionada con la arquitectura front:
+
+    * El cliente, para almacenar el contenido de los distintos chats que le llegan lo almacena en un objeto "CHAT_DATABASE" , el cual almacena el contenido de las distintas conversaciones en un formato diccionario que sigue la siguiente estructura:
+
+                                     `ID_USUARIO : [Array con los mensajes recibidos y transmitidos]`
+
+De forma que, globalmente, CHAT_DATABASE contenga la información alamcenada en la estructura:
+
+                                      `{ {ID1:[]} , {ID2:[]} ,{ID3:[]} ,{ID4:[]} ... }`
+
+* El front maneja una variable global llamada "STATE" el cual puede tomar el valor de los ID de los usuarios conectados, de manera que al seleccionar un chat u otro, este va cambiando permitiendo acceder tanto en lectura como en escritura a la variable "CHAT_DATABASE" con facilidad.
+
+Ahora si, pasando a como se mandan los eventos "message", el contenido del mensaje tiene la siguiente forma:
+
+`ID_DESTINO, Nombre_Usuario_Origen, Contenido_mensaje`
+
+siendo excepcional para cuando se manda un mensaje al chat general:
+
+`general, Nombre_Usuario_Origen, Contenido_mensaje`
 
 
+De esta manera, el servidor sabe clasificar los distintos mensajes y reenviarlos correctamente, el proceso sería el siguiente:
+
+1. Llega el mensaje
+
+   * 1.1 Contiene la cabecera "general" -> El mensaje es emitido a los usuarios menos al que envió el mensaje (para ahorrar ancho de banda, el propio cliente maneja su input sin tener que ser devuelto por el servidor)
+
+   * 1.2 Contiene la cabecera de id destino
+
+   * 1.2.1 Se busca "Nombre_Usuario_origen" en el diccionario y se obtiene su ID
+
+   * 1.2.2 Se cambia el ID_DESTINO por el ID del usuario que envio el mensaje para que el cliente pueda reconocerlo (es más seguro que identificarlo solo por su nombre de usuario). Se transmite el mensaje a ID_DESTINO.
+
+   * 1.2.3 ID_DESTINO reconoce el mensaje, lo configura en formato HTML y lo añade en su objeto CHAT_DATABASE en el ID asociado al usuario. Si su STATE coincide con ID del mensaje se actualizará el display, mientras que sino, se activará un contador de mensajes no leídos.
+
+Tambien, no todos los mensajes son re-enviables ya que el servidor esta pensado para que los mensajes que comienzan "/" sean manejados como comandos especiales. Estos comandos están pensados para ser respondidos como mensajes del servidor de manera visible SOLO para el usuario que ha escrito el mensaje. Por ello, el servidor analizará solo el primer carácter de todos los mensajes que le llega para saber si tiene que introducir estas respuestas especificas. Estas son manejadas desde "spetialCommands"
+
+<pre>
+<code>
+
+function spetialCommands(comand, socket , name ,channel){
+
+    switch(comand){
+
+        case "/help":
+            socket.emit("message" ,JSON.stringify([channel ,"server","Comandos Disponibles: <br> - /list: Devuelve una lista con los usuarios conectados" + 
+            "<br> - /hello : Devuelve el saludo <br> - /date : Da la fecha actual "]))
+            break;
+
+        case "/list":
+
+            let response = "Lista de usuarios conectados (menos tú, claro):"
+            if (clients.length <=1){
+                response = "No hay nadie mas conectado a parte de ti..."
+            }else{
+                for (let i = 0; i <  clients.length; i++){
+                    if (socket.id != clients[i].id){
+                        response += "<br> - " + clients[i].name
+                    }
+                }
+            }
+            socket.emit("message" ,JSON.stringify([channel ,"server",response]))
+            break;
+
+        case "/hello":
+            socket.emit("message" , JSON.stringify([channel ,"server","Hola " + name + " !"]))
+            break;
+
+        case "/date":
+            socket.emit("message" , JSON.stringify([channel ,"server", getDate()]))
+            break;
+
+        default:
+            socket.emit("message" , JSON.stringify([channel ,"server","Comando no reconocido, escribe /help para conocer todas las opciones"]))
+            break;
+    }
+
+}
+
+
+</pre>
+</code>
+
+Al ser una respuesta del servidor (como las de bienvenida,conexión y deconexión), cabe destacar que su estructura será similar a la siguiente:
+
+`ID_DESTINO, server, Contenido_mensaje`
+
+De manera que el front puede identificar el nombre de usuario reservado "server" y procesar el mensaje de manera diferente.
 
 
  
