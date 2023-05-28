@@ -374,7 +374,7 @@ function showMesageData(msg , id){
 </pre>
 
 
-* Excepcionalmente, la estructura del mensaje se puede extender añadiendo una "flag" más. Esta se utiliza para manejar un mensaje de alerta por parte del servidor cuando , el STATE del front esta fijado en una conversación privada y el usuario de desconecta. Hace referencia a las siguientes líneas del punto de escucha "message" del front.
+* Excepcionalmente, la estructura del mensaje se puede extender añadiendo una "flag" más, transmitida especificamente con los mensajes de desconexion, pero puede ser reutilizada para posibles futuras funcionalidades. Actualmente se utiliza ocupando un valor "disconnect" para manejar un mensaje de alerta por parte del servidor cuando , el STATE del front esta fijado en una conversación privada y el usuario de desconecta. Hace referencia a las siguientes líneas del punto de escucha "message" del front.
 
 <pre>
 let flag = msg[3]
