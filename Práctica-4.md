@@ -149,4 +149,106 @@ Adiccionalmente, el código de la p3 (contenido entre el comentario GUI y SERVER
 
 * "userCon": El evento, previamente mencionado, que se encarga de actualizar la lista de conexión y desconexión.
 
-## Proceso de renderizado(main.js)
+* "QR": Evento que envia un flag OK cuando se realiza el QR de manera que la imagen de carga es sustituida por el QR bueno.
+
+## Proceso de renderizado(renderer.js y renderer_UI.js)
+
+Estos dos archivos .js contienen el código principal que gestina la vista (proceso renderizado). Mientras que renderer.js contiene el código relativo a los puntos de escucha de los eventos electron, renderer_UI.js gestiona el código relacionado al manejo de los inputs y la emisión de eventos al proceso main. ¿Porqué el código esta separado en dos archivos? , la razón de esto se debe a un error poco común y puntual de electron relacionado con la manipulación del contenido html desde js al cargar. En momentos de carga lenta, electrón podía llegar a ingorar procesos background del código (como listeners) , siendo en este caso que los "onclicks" eran completamente ignorados y sus referencias debian ser actualizadas con eventos provocados por el proceso main (lo que podría llegar a saturar). Aunque la solución correcta a este problema era manipular el html en menor escala utilizando referencias al contenido de los elementos y no directamente un "replace" (como empecé haciendo a lo bruto), también encontré que tener el código separado en ficheros distintos por la naturaleza de las funciones que eran llamadas dentro de ellos, también solventaba el problema de manera mas "chapuza". Al final, me decanté por utilizar ambas prácticas como medida de seguridad extra, pero si se copia y se pega el contenido en un solo fichero **tambien** debería funcionar perfectamente.
+
+Dentro del renderer.js encontraremos los puntos de escucha a eventos previamente mencionados en la sección del proceso main y se encargan de actualizar la información correspondiente y en tiempo real de lo que esta ocurriendo en el FRONT con los usuarios.
+
+<pre>
+const electron = require('electron');
+const ip = require('ip');
+electron.ipcRenderer.on('usersCon' , (event,message) => {
+    document.getElementById("usersConNum").innerHTML = message.length;
+    let userList = document.getElementById("usersConList")
+    userList.innerHTML = ""
+    for (let i = 0; i <  message.length; i++){
+        userList.innerHTML += "<br> <div class='conectedDiv'> <p id='greenDot'>.</p> <p class='notGreenDot'>" + message[i].name + " </p> </div>"
+    }   
+})
+
+
+electron.ipcRenderer.on('genChat' , (event,message) => {
+    typeText = 1
+    if(message[1] == "server"){typeText = 2}
+    showText = "<div class='messageClassDiv"+ typeText +"'> <p class='chatTimeText'> <span class='userName'> " + message[1] + "</span> <span class='messDate'>"+ getDate() +"</span>  </p> <p class='chatText' >"+ message[2] +"</p> </div>"
+    document.getElementById("smallChatDivDiv").innerHTML += showText;
+    let scroll = document.getElementById('smallChatDivDiv')
+    scroll.scrollTop = scroll.scrollHeight;
+})
+
+
+electron.ipcRenderer.on('conectionInformation' , (event,message) => {
+    message = JSON.parse(message)
+    document.getElementById("replaceURL").innerHTML = "http://" +  message[0] + ":" +message[1]
+    document.getElementById("nodeText").innerHTML = process.versions.node
+    document.getElementById("chromeText").innerHTML = process.versions.chrome
+    document.getElementById("electronText").innerHTML = process.versions.electron
+})
+
+electron.ipcRenderer.on('QR' , (event,message) => {  
+    if (message == "OK"){
+        document.getElementById("QR").src = "QR.png"
+    }
+})
+</pre>
+
+
+Dentro de renderer_UI.js encontraremos el código relativo de los inputs genberados por el servidor (mandar el mensaje de prueba, y mandar el mensaje escrito en la barra input), getDate() que registra y devuelve la hora a la que es llamada esa función con el fin de asignarsela a los mensajes, y un listener del boton intro que permite que el usuario pueda mandar el contenido del mensaje introducido sin tener que dar con el ratón al botón.
+
+<pre>
+function getDate(){
+    var date = new Date();
+    var hour = date.getHours().toString().padStart(2, '0');
+    var minutes = date.getMinutes().toString().padStart(2, '0');
+    return hour + ":" + minutes
+}
+
+function sendMessage(message){
+    showText = "<div class='messageClassDiv2'> <p class='chatTimeText'> <span class='userName'>server</span> <span class='messDate'>"+ getDate() +"</span>  </p> <p class='chatText' >"+ message +"</p> </div>"
+    //"<div class='messageDiv1'> <p class='userName'>Server</p>  <p class='chatText' >" + message  + "</p>  </div>"
+    document.getElementById("smallChatDivDiv").innerHTML += showText;
+    electron.ipcRenderer.invoke('serverMess' , message )
+
+    let scroll = document.getElementById('smallChatDivDiv')
+    scroll.scrollTop = scroll.scrollHeight;
+}
+
+function sendComplexMessage(){
+    const input = document.getElementById('inputTextServer');
+    if (input.value != ""){
+        sendMessage(input.value)
+        input.value = ""
+    }
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        sendComplexMessage()
+    }
+});
+
+
+let testButton= document.getElementById('testButton');
+testButton.onclick = () => {
+    sendMessage("Este es un mensaje de prueba.")
+};
+
+
+let sendButton = document.getElementById('sendButton');
+sendButton.addEventListener('click', () => {
+    sendComplexMessage()
+});
+</pre>
+
+
+
+# Agradecimiento
+Muchas grácias por tomarte el tiempo en visitar mis prácticas de la asignatura LTAW, espero que te hayan parecido interesantes o que te hayan servido de ayuda. Recuerda que todo el código esta en abierto y con licencia libre para que lo utilices/te inspires en tus propios proyectos. También dejame recomendarte otros proyectos propios relacionados:
+
+* [Minimalist Local web server](https://github.com/agutig/MLWS--Minimalist-Local-web-server-) : Es un servidor local con acceso encriptado que sirve para la transmisión y visualización de archivos segura entre máquinas locales. Mezcla node.js con gestión de archivos, encriptación y el pequeño reto añadido de utilizar la menor cantidad posible de librerias externas.
+
+* [1Productivity](https://github.com/agutig/1Productivity_code)  : Es una aplicación web completamente front que utiliza la librería react.js (la cual puede ser un poco más compleja de utilizar en comparación con con html,js y css vanila). Consiste en una aplicación de organización de tares/ proyectos rápidos de un dia o unas semanas, en un estilo minimalista y agil, con un montón de funcionalidades chulas (Yo la uso para organizarme las temporadas de examenes). Al ser completamente front, la puedes ver y utilizar [aqui!](https://agutig.github.io/1productivity/)
+ 
