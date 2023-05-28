@@ -52,6 +52,8 @@ Esta recreación del chat tiene la capacidad de enviar dos tipos de mensajes al 
 
 Finalmente, y como dato curioso, si se escanea el código QR que da a el icono de la aplicación, este te llevará a mi perfil de github
 
+<img src="https://github.com/agutig/LTAW-Practicas/blob/main/P4/wiki/g3.gif"  width="1000" >
+
 # Documentación técnica
 
 
