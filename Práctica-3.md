@@ -82,3 +82,66 @@ En el lado del servidor, tambien podemos encontrar un apartado gráfico que mues
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P3/wiki/f11.png)
 
 # Documentación técnica
+El proyecto destaca por utilizar una comunicacion de chats altamente basada en sockets, sin embargo, la página principal de log-in esta establecida bajo una conexion http tradicional, por lo que el flujo de protocolos es el siguiente:
+
+1. Vista de log-in --> Http
+2. Se acepta la conexion, pasa a la vista de CHAT --> Se realiza una petición Http "Handover" para establecer la comunicacion con sockets
+3. El resto de mensajes ya utilizara el protocolo sockets.
+
+## Back-end (server.js)
+El servidor ha sido creado utilizando Node.js en combinación con las librerías http (para el manejo de peticiones http) y fs (para la lectura de archivos), además de hacer uso de la librería Express, la cual agiliza el desarrollo y automatización de la aplicación. Ademas, para la comunicación de sockets se utilizará la librería "socket.io". También se ha empleado la biblioteca "colors" para cambiar el color de los logs en la terminal del servidor, mejorando así la interfaz de usuario de manera visual.
+
+### Vista de Log in
+La vista log-in como se mencionó antes, se encarga de gestionar que los nuevos usuarios que se quieran conectar no escojan un nombre de usuario que este siendo usado por otro usuario ni tampoco ninguna combinacion de mayusculas/minusculas de "server", ya que es un nombre reservado. Para esta comunicación previa, se ha decidido utilizar el protocolo HTTP en la url "/login" como se puede ver en el siguiente codigo:
+ 
+<pre>
+<code>
+app.post('/login', (req, res) => {
+    let userName = ""
+    let data = '';
+    req.on('data', chunk => {
+        data += chunk;
+    });
+    req.on('end', () => {
+        const datos = new URLSearchParams(data);
+        userName = datos.get('userName');
+        const clientsName = clients.map(objeto => objeto.name);
+        if (clientsName.includes(userName)){
+            res.status(404).send("Nombre de usuario ya utilizado por otro usuario");
+        }else if(userName.toLowerCase() == "server" ){
+            res.status(404).send("Nombre de usuario no disponible");
+
+        }else if(userName == "" ){
+            res.status(404).send("Necesitas un nombre de usuario, este campo no puede estar vacio");
+
+        }else{
+            res.send(CHAT_HTML);
+        }
+    });
+
+});
+</code>
+</pre>
+
+Como se puede observar, el servidor responderá con un error en caso de que el nombre de usuario no sea válido. Sin embargo, en caso contrario, responderá con el contenido HTML de la vista del chat, el cual fue leído de forma sincrónica y almacenado previamente en una constante al iniciar la sesión. A partir de aqui, y de manera automatica, se debería iniciar la conexión socket.
+
+Los mensajes de socket con los que se comunican el cliente y el servidor se hacen a través de "eventos", los cuales tienen la función de clasificar los mensajes de manera que puedan ser procesados correctamente, tanto en el lado del servidor como en el del cliente. Es por ello que estas comunicaciones suelen tener una estructura de:
+
+1. Se emiten desde una de las partes a un evento
+2. La otra parte escucha ese evento (punto de escucha) y genera la correspondiente respuesta.
+
+Los eventos utilizados en la comunicacion son los siguientes:
+
+* connect
+* connect_login
+* disconnect
+* message
+
+A su vez, no todos los mensajes son re-enviables ya que el servidor esta pensado para que los mensajes que comienzan "/" sean manejados como comandos espaciales y el servidor responda exclusivamente al usuario que le ha prpeh
+
+
+
+
+ 
+
+
