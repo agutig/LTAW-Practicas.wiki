@@ -25,6 +25,18 @@ Para poder abrir la aplicacion, primero deberás descargarte el siguiente softwa
 4. Por ultimo, puedes acceder **como cliente** a la aplicacion introduciendo en cualquier navegador moderno (Chrome,Firefox,etc...) la URL: http://localhost:9000/
 
 
+## Demostración de las carácterísticas de la aplicación
+La aplicación es una ampliación del servidor de la P3 a la que se le añade una interfaz de usuario que permite un mejor manejo de este, por ello, la aplicación contiene todas las funciones previas de la P3 a nivel de cliente. Siendo las novedades del servidor las siguientes:
+
+
+* La aplicación muestra información relativa a su desarrollo moestrando información de versiones relativas a node, chrome (ya que electron usa chromium como base), de electron y de la propia aplicación en si.
+
+![](https://github.com/agutig/LTAW-Practicas/blob/main/P4/wiki/f2.png)
+
+* La aplicación muestra una sección dedicada a como conectarse al server desde el front, mostrando la URL completa o facilitando la conexión a traves del QR:
+
+![](https://github.com/agutig/LTAW-Practicas/blob/main/P4/wiki/g1.gif)
+
 # Documentación técnica
 
 
