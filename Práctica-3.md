@@ -285,12 +285,107 @@ Al ser una respuesta del servidor (como las de bienvenida,conexión y deconexió
 
 `ID_DESTINO, server, Contenido_mensaje`
 
-De manera que el front puede identificar el nombre de usuario reservado "server" y procesar el mensaje de manera diferente.
+De manera que el front puede identificar el nombre de usuario reservado "server" y procesar el mensaje de manera diferente. En general, el punto de escucha del front presenta el siguiente código:
+
+<pre>
+socket.on("message", (msg)=>{
+  msg = JSON.parse(msg)
+  new_message = ""
+  if (msg[1] == "server"){
+    CHAT_DATABASE[msg[0]] += "<div class='messageClassDiv3'> <p class='userName'>Server</p>  <p class='chatText' >" + msg[2] + "</p> <p>"+getDate()+"</p>  </div>"
+    let flag = msg[3]
+    if (flag != undefined || flag !=""){
+      if(flag == "disconect"){
+        let discoUser = msg[4]
+        if( STATE == discoUser){
+          messagesDiv.innerHTML += "<div class='messageClassDiv3'> <p class='userName'>Server</p>  <p class='chatText' >" + msg[2] + " cambia de chat para seguir chateando</p> <p>"+getDate()+"</p>  </div>"
+        }
+      }
+    }
+
+  }else{
+    SOUND.play();
+    CHAT_DATABASE[msg[0]] += "<div class='messageClassDiv1'> <p class='chatTimeText'> <span class='userName'>"+ msg[1] +"</span> <span class='messDate'>"+getDate()+"</span>  </p> <p class='chatText' >"+ msg[2] +"</p> </div>"
+  }
+
+  if (STATE == msg[0]) {
+    setState(msg[0])
+  }else{
+    var fatherDiv = document.getElementById(msg[0]);
+    let counter = fatherDiv.querySelector("#unread");
+    let value = Number((counter.innerHTML).slice(2, -1))
+    counter.innerHTML =  " (" + String(value + 1) + ")"
+    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+  }
+});
+</pre>
 
 
 ### Otras cuestiones y datos.
 
+En este apartado se verán otras secciones del código asociadas a funcionalidades menores.
 
+* Mensajes con hora: Como habrás podido comprobar, la hora de emsión de los mensajes. Esto se calcula gracias a las siguientes líneas de código presentes en los clientes:
+
+<pre>
+function getDate(){
+  var date = new Date();
+  var hour = date.getHours().toString().padStart(2, '0');
+  var minutes = date.getMinutes().toString().padStart(2, '0');
+  return hour + ":" + minutes
+}
+
+</pre>
  
+* el servidor gestiona la fecha actual con la siguiente función. Esta es llamada cada vez que el usuario introduce el comando /date.
+
+<pre>
+function getDate(){
+    const fechaActual = new Date();
+    const dia = fechaActual.getDate().toString().padStart(2, '0');
+    const mes = (fechaActual.getMonth() + 1).toString().padStart(2, '0');
+    const anio = fechaActual.getFullYear();
+    const hora = fechaActual.getHours().toString().padStart(2, '0');
+    const minutos = fechaActual.getMinutes().toString().padStart(2, '0');
+    const segundos = fechaActual.getSeconds().toString().padStart(2, '0');
+    const fechaHora = `Es el dia: ${dia}/${mes}/${anio} , a las ${hora}:${minutos} y ${segundos} segundos`;
+    return fechaHora
+}
+</pre>
 
 
+* La función showMessageData, en el server, se encarga de mostrar por la consola del servidor la información relevante de los mensajes transmitidos (censurando los mensajes directos entre usuarios)
+
+
+<pre>
+function showMesageData(msg , id){
+    console.log("________________________________________________".white)
+    console.log("Mensaje recibido: ".magenta)
+    console.log("origin id: ".blue + id.yellow)
+    console.log("Destination id: ".blue + msg[0].yellow)
+    if (msg[0] == "general"){
+        console.log("Message content: ".blue + msg[2].yellow)
+    }else{
+        console.log("Message content: ".blue + "PRIVATE CONVERSATION")
+    }
+    console.log("________________________________________________".white)
+
+}
+</pre>
+
+
+* Excepcionalmente, la estructura del mensaje se puede extender añadiendo una "flag" más. Esta se utiliza para manejar un mensaje de alerta por parte del servidor cuando , el STATE del front esta fijado en una conversación privada y el usuario de desconecta. Hace referencia a las siguientes líneas del punto de escucha "message" del front.
+
+<pre>
+let flag = msg[3]
+    if (flag != undefined || flag !=""){
+      if(flag == "disconect"){
+        let discoUser = msg[4]
+        if( STATE == discoUser){
+          messagesDiv.innerHTML += "<div class='messageClassDiv3'> <p class='userName'>Server</p>  <p class='chatText' >" + msg[2] + " cambia de chat para seguir chateando</p> <p>"+getDate()+"</p>  </div>"
+        }
+      }
+    }
+</pre>
+
+![](https://github.com/agutig/LTAW-Practicas/blob/main/P3/wiki/f13.png)
