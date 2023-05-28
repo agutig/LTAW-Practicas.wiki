@@ -172,21 +172,8 @@ socket.on("connect_login", (msg)=> {
 
 * chatList: Este evento es solo emitido desde el lado del servidor y solo es escuchado desde el lado del cliente. Es una comunicación en la que solo se transmite la lista de usuarios conectados cuando se realiza alguna actualización. Cuando se activa este evento en el lado del cliente, este se encarga de actualizar el front de manera que el usuario pueda recibir el feedback en tiempo real.
 
-<pre>
-<code>
-socket.on("chatList", (msg)=>{
-  list = JSON.parse(msg)
-  USERS_LIST = list
-  usersListDiv.innerHTML = "<div class='userChat' id='general' onclick=setState('general') > <p class='userNameUserChat'> General </p>  <p id='unread'></p>  <p class='greenDot'> · </p> </div>"
-  for (let i = 0; i < list.length ; i++) {
-    if (USERNAME != list[i].name){
-      if (CHAT_DATABASE[list[i].id] == undefined){CHAT_DATABASE[list[i].id] = "<div class='invisibleDiv'></div>" }
-      usersListDiv.innerHTML +=  "<div class='userChat' id='"+list[i].id+"' onclick=setState('" + list[i].id + "') > <p class='userNameUserChat'>" + list[i].name+ "</p> <p id='unread'></p> <p class='greenDot'> · </p> </div>"
-    }
-  }
-});
-</code>
-</pre>
+![](https://github.com/agutig/LTAW-Practicas/blob/main/P3/wiki/f12.png)
+
 
 
 * disconnect: Este evento solo es manejado desde el servidor ya que, al no tener el cliente otra forma de cerrar sesión mas que cerrar la pagina, nunca se le mostraria ningun tipo de feedback. Este evento maneja la lista de clientes activos a traves del evento chatList e informa a los usuarios personalmente a traves de un mensaje en el chat general.
@@ -212,7 +199,7 @@ socket.on('disconnect', function(){
 
 * message: Este evento es el de mayor importancia ya que todas las comunicaciones de mensajes se realizan a través de este evento, por lo que ha sido necesario generar y manejar una estructura un poco mas compleja y relacionada con la arquitectura front:
 
-    * El cliente, para almacenar el contenido de los distintos chats que le llegan lo almacena en un objeto "CHAT_DATABASE" , el cual almacena el contenido de las distintas conversaciones en un formato diccionario que sigue la siguiente estructura:
+1. El cliente, para almacenar el contenido de los distintos chats que le llegan lo almacena en un objeto "CHAT_DATABASE" , el cual almacena el contenido de las distintas conversaciones en un formato diccionario que sigue la siguiente estructura:
 
                                      `ID_USUARIO : [Array con los mensajes recibidos y transmitidos]`
 
@@ -220,7 +207,8 @@ De forma que, globalmente, CHAT_DATABASE contenga la información alamcenada en 
 
                                       `{ {ID1:[]} , {ID2:[]} ,{ID3:[]} ,{ID4:[]} ... }`
 
-* El front maneja una variable global llamada "STATE" el cual puede tomar el valor de los ID de los usuarios conectados, de manera que al seleccionar un chat u otro, este va cambiando permitiendo acceder tanto en lectura como en escritura a la variable "CHAT_DATABASE" con facilidad.
+
+2. El front maneja una variable global llamada "STATE" el cual puede tomar el valor de los ID de los usuarios conectados, de manera que al seleccionar un chat u otro, este va cambiando permitiendo acceder tanto en lectura como en escritura a la variable "CHAT_DATABASE" con facilidad.
 
 Ahora si, pasando a como se mandan los eventos "message", el contenido del mensaje tiene la siguiente forma:
 
@@ -233,17 +221,17 @@ siendo excepcional para cuando se manda un mensaje al chat general:
 
 De esta manera, el servidor sabe clasificar los distintos mensajes y reenviarlos correctamente, el proceso sería el siguiente:
 
-1. Llega el mensaje
+Llega el mensaje:
 
-   * 1.1 Contiene la cabecera "general" -> El mensaje es emitido a los usuarios menos al que envió el mensaje (para ahorrar ancho de banda, el propio cliente maneja su input sin tener que ser devuelto por el servidor)
+   * A. Contiene la cabecera "general" -> El mensaje es emitido a los usuarios menos al que envió el mensaje (para ahorrar ancho de banda, el propio cliente maneja su input sin tener que ser devuelto por el servidor)
 
-   * 1.2 Contiene la cabecera de id destino
+   * B. Contiene la cabecera de id destino
 
-   * 1.2.1 Se busca "Nombre_Usuario_origen" en el diccionario y se obtiene su ID
+   * B.1 Se busca "Nombre_Usuario_origen" en el diccionario y se obtiene su ID
 
-   * 1.2.2 Se cambia el ID_DESTINO por el ID del usuario que envio el mensaje para que el cliente pueda reconocerlo (es más seguro que identificarlo solo por su nombre de usuario). Se transmite el mensaje a ID_DESTINO.
+   * B.2 Se cambia el ID_DESTINO por el ID del usuario que envio el mensaje para que el cliente pueda reconocerlo (es más seguro que identificarlo solo por su nombre de usuario). Se transmite el mensaje a ID_DESTINO.
 
-   * 1.2.3 ID_DESTINO reconoce el mensaje, lo configura en formato HTML y lo añade en su objeto CHAT_DATABASE en el ID asociado al usuario. Si su STATE coincide con ID del mensaje se actualizará el display, mientras que sino, se activará un contador de mensajes no leídos.
+   * B.3 ID_DESTINO reconoce el mensaje, lo configura en formato HTML y lo añade en su objeto CHAT_DATABASE en el ID asociado al usuario. Si su STATE coincide con ID del mensaje se actualizará el display, mientras que sino, se activará un contador de mensajes no leídos.
 
 Tambien, no todos los mensajes son re-enviables ya que el servidor esta pensado para que los mensajes que comienzan "/" sean manejados como comandos especiales. Estos comandos están pensados para ser respondidos como mensajes del servidor de manera visible SOLO para el usuario que ha escrito el mensaje. Por ello, el servidor analizará solo el primer carácter de todos los mensajes que le llega para saber si tiene que introducir estas respuestas especificas. Estas son manejadas desde "spetialCommands"
 
@@ -298,6 +286,9 @@ Al ser una respuesta del servidor (como las de bienvenida,conexión y deconexió
 `ID_DESTINO, server, Contenido_mensaje`
 
 De manera que el front puede identificar el nombre de usuario reservado "server" y procesar el mensaje de manera diferente.
+
+
+### Otras cuestiones y datos.
 
 
  
