@@ -37,7 +37,12 @@ Al cargar la pagina, lo primero que prodremos ver es un menu de log-in donde nos
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P3/wiki/f3.png)
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P3/wiki/f4.png)
 
-Al iniciar sesion, nos encontraremos con una interfaz de usuario que por defecto se situa en el chat general. Ahi el servidor , dependiendo de la hora a la que nos conectemos nos saludará con un "Buenos dias" (6am - 13pm) , "Buenas tardes" (13pm - 21pm) o "Buenas noches" (21am - 6am)
+Al iniciar sesion, nos encontraremos con una interfaz de usuario que por defecto se situa en el chat general. Ahi el servidor , dependiendo de la hora a la que nos conectemos nos saludará con
+
+* "Buenos dias" (6am - 13pm) 
+* "Buenas tardes" (13pm - 21pm) 
+* "Buenas noches" (21am - 6am)
+
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P3/wiki/f5.png)
 
 A medida que otros usuarios se vayan conectando, estos apareceran en la barra lateral. Podremos comunicarnos con ellos tanto de manera grupal (por el grupo general) o de manera privada como se muestra en el siguiente video.
