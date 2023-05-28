@@ -47,10 +47,7 @@ La aplicación es una ampliación del servidor de la P3 a la que se le añade un
 
 Esta recreación del chat tiene la capacidad de enviar dos tipos de mensajes al chat general. Al pulsar el botón "test", se envía el mensaje "Este es un mensaje de prueba" al chat. Por otro lado, al presionar el otro botón, se envía el contenido escrito en la barra de input al chat.
 
-<video>
-  <source src="https://github.com/agutig/LTAW-Practicas/blob/main/P4/wiki/g2.mp4" type="video/mp4">
-</video>
-
+![](https://github.com/agutig/LTAW-Practicas/blob/main/P4/wiki/g2.gif)
 
 Finalmente, y como dato curioso, si se escanea el código QR que da a el icono de la aplicación, este te llevará a mi perfil de github
 
