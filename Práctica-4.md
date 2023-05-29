@@ -2,7 +2,7 @@
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P4/wiki/f1.png)
 
 # Introducción
-En esta práctica se pide al usuario dotar al servidor de la P3 de una interfaz de usuario a traves de una aplicacion de escritorio realizado con el framework/libreria "electron.js". Además de ser funcional, se pide que el usuario muestre información relativa a la arquitectura de la aplicación (version de node, chrome y electron), además de mostrar la ULR a la que los clientes deben conectarse para chatear y un boton que envia mensajes de prueba desde el servidor al cliente. Además de todo lo indicado anteriormente, se han introducido las siguientes mejoras:
+En esta práctica se pide al usuario dotar al servidor de la P3 de una interfaz de usuario a través de una aplicación de escritorio realizado con el framework/libreria "electron.js". Además de ser funcional, se pide que el usuario muestre información relativa a la arquitectura de la aplicación (version de node, chrome y electron), además de mostrar la ULR a la que los clientes deben conectarse para chatear y un boton que envia mensajes de prueba desde el servidor al cliente. Además de todo lo indicado anteriormente, se han introducido las siguientes mejoras:
 
 * Presenta todas las mejoras previas introducidas en la P3
 * Presenta un bonito y trabajado apartado gráfico con la misma estética que la P3
@@ -17,23 +17,23 @@ En esta práctica se pide al usuario dotar al servidor de la P3 de una interfaz 
 
 # **Manual de usuario**
 
-## Abrir la aplicacion a traves de su empaquetado (solo Linux)
-Los sistemas Linux pueden acceder a la aplicacion directamente a través de su archivo de empaquetado. Para ello:
+## Abrir la aplicación a través de su empaquetado (solo Linux)
+Los sistemas Linux pueden acceder a la aplicación directamente a través de su archivo de empaquetado. Para ello:
 
 1. Desarga la carpeta P4 del respositorio.
 
 2. En ella encontrarás el archivo de empaquetado "P4_linux.AppImage" , dale doble click o abre una terminal y escribe el comando "./P4_linux.AppImage" para iniciar la aplicación.
 
-## **Abrir la aplicacion desde la terminal.**
-Para poder abrir la aplicacion, primero deberás descargarte el siguiente software/codigo:
+## **Abrir la aplicación desde la terminal.**
+Para poder abrir la aplicación, primero deberás descargarte el siguiente software/codigo:
 
-1. Instala nodejs en tu ordenador, puedes hacerlo a traves del siguiente [enlace](https://nodejs.org/es)
+1. Instala nodejs en tu ordenador, puedes hacerlo a través del siguiente [enlace](https://nodejs.org/es)
 
-2. Descarga la carpeta P4 del repositorio en local e instala la aplicacion junto a todas sus dependencias. Para ello, abre una terminal en el directorio de la carpeta y escribe "npm i".
+2. Descarga la carpeta P4 del repositorio en local e instala la aplicación junto a todas sus dependencias. Para ello, abre una terminal en el directorio de la carpeta y escribe "npm i".
 
-3. Abre el servidor, esto lo puedes hacer escribiendo en la terminal "npm start". Como resultado, se deberá abrir una ventana en local con la GUI de la aplicacion.
+3. Abre el servidor, esto lo puedes hacer escribiendo en la terminal "npm start". Como resultado, se deberá abrir una ventana en local con la GUI de la aplicación.
 
-4. Por ultimo, puedes acceder **como cliente** a la aplicacion introduciendo en cualquier navegador moderno (Chrome,Firefox,etc...) la URL: http://localhost:9000/
+4. Por ultimo, puedes acceder **como cliente** a la aplicación introduciendo en cualquier navegador moderno (Chrome,Firefox,etc...) la URL: http://localhost:9000/
 
 
 ## **Demostración de las carácterísticas de la aplicación**
@@ -45,7 +45,7 @@ La aplicación es una ampliación del servidor de la P3 a la que se le añade un
 
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P4/wiki/f2.png)
 
-* La aplicación muestra una sección dedicada a como conectarse al server desde el front, mostrando la URL completa o facilitando la conexión a traves del QR:
+* La aplicación muestra una sección dedicada a como conectarse al server desde el front, mostrando la URL completa o facilitando la conexión a través del QR:
 
 <img src="https://github.com/agutig/LTAW-Practicas/blob/main/P4/wiki/g1.gif"  width="1000" >
 
@@ -120,7 +120,7 @@ A nivel de electron, tendremos que definir primero el tamaño de la ventana, los
 
 El resto del código (debajo del comentario GUI), se concentra en puntos de escucha de eventos con el proceso de renderizado. Encontramos los siguientes eventos:
 
-* 'ready-to-show': evento configurado por defecto y es activado una vez la aplicación ha sido cargada. En ella se ha contenido el código relativo a generar la url, el correspondiente QR , y ha transmitir estos datos al proceso de renderizado con el evento 'conectionInformation'. También envia a traves del evento "usersCon", la lista de clientes activos al render.
+* 'ready-to-show': evento configurado por defecto y es activado una vez la aplicación ha sido cargada. En ella se ha contenido el código relativo a generar la url, el correspondiente QR , y ha transmitir estos datos al proceso de renderizado con el evento 'conectionInformation'. También envia a través del evento "usersCon", la lista de clientes activos al render.
 
 _Nota: El equivalente a "emit" en el manejo de eventos de electron es "win.webContents.send"_
 
@@ -164,7 +164,7 @@ Adiccionalmente, el código de la p3 (contenido entre el comentario GUI y SERVER
 
 ## Proceso de renderizado(renderer.js y renderer_UI.js)
 
-Estos dos archivos .js contienen el código principal que gestina la vista (proceso renderizado). Mientras que renderer.js contiene el código relativo a los puntos de escucha de los eventos electron, renderer_UI.js gestiona el código relacionado al manejo de los inputs y la emisión de eventos al proceso main. ¿Porqué el código esta separado en dos archivos? , la razón de esto se debe a un error poco común y puntual de electron relacionado con la manipulación del contenido html desde js al cargar. En momentos de carga lenta, electrón podía llegar a ingorar procesos background del código (como listeners) , siendo en este caso que los "onclicks" eran completamente ignorados y sus referencias debian ser actualizadas con eventos provocados por el proceso main (lo que podría llegar a saturar). Aunque la solución correcta a este problema era manipular el html en menor escala utilizando referencias al contenido de los elementos y no directamente un "replace" (como empecé haciendo a lo bruto), también encontré que tener el código separado en ficheros distintos por la naturaleza de las funciones que eran llamadas dentro de ellos, también solventaba el problema de manera mas "chapuza". Al final, me decanté por utilizar ambas prácticas como medida de seguridad extra, pero si se copia y se pega el contenido en un solo fichero **tambien** debería funcionar perfectamente.
+Estos dos archivos .js contienen el código principal que gestina la vista (proceso renderizado). Mientras que renderer.js contiene el código relativo a los puntos de escucha de los eventos electron, renderer_UI.js gestiona el código relacionado al manejo de los inputs y la emisión de eventos al proceso main. ¿Porqué el código esta separado en dos archivos? , la razón de esto se debe a un error poco común y puntual de electron relacionado con la manipulación del contenido html desde js al cargar. En momentos de carga lenta, electrón podía llegar a ingorar procesos background del código (como listeners) , siendo en este caso que los "onclicks" eran completamente ignorados y sus referencias debian ser actualizadas con eventos provocados por el proceso main (lo que podría llegar a saturar). Aunque la solución correcta a este problema era manipular el html en menor escala utilizando referencias al contenido de los elementos y no directamente un "replace" (como empecé haciendo a lo bruto), también encontré que tener el código separado en ficheros distintos por la naturaleza de las funciones que eran llamadas dentro de ellos, también solventaba el problema de manera más "chapuza". Al final, me decanté por utilizar ambas prácticas como medida de seguridad extra, pero si se copia y se pega el contenido en un solo fichero **tambien** debería funcionar perfectamente.
 
 Dentro del renderer.js encontraremos los puntos de escucha a eventos previamente mencionados en la sección del proceso main y se encargan de actualizar la información correspondiente y en tiempo real de lo que esta ocurriendo en el FRONT con los usuarios.
 
