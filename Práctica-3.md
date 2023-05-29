@@ -1,44 +1,44 @@
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P3/wiki/header.png)
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P3/wiki/f1.png)
 # Introducción
-Esta practica consiste en la realizacion de un chat general accesible desde la web, para ello, se hace uso de un servidor backend que actua como intermediario utilizando la tecnologia websocket. Posteriormente, esta práctica será expandida en la [Pŕactica 4](https://github.com/agutig/LTAW-Practicas/wiki/Pr%C3%A1ctica-4) añadiendole una interfaz de usuario a la parte del servidor.
+Esta práctica consiste en la realización de un chat general accesible desde la web, para ello, se hace uso de un servidor backend que actúa como intermediario utilizando la tecnología websocket. Posteriormente, esta práctica será expandida en la [Práctica 4](https://github.com/agutig/LTAW-Practicas/wiki/Pr%C3%A1ctica-4) añadiéndole una interfaz de usuario a la parte del servidor.
 
-Ademas de cumplir con las especificaciones técnicas, este proyecto a introducido una serie de mejoras entre las cuales destacan:
+Además de cumplir con las especificaciones técnicas, este proyecto a introducido una serie de mejoras, entre las cuales destacan:
 
-* Un bonito apartado estetico minimalista inspirado en aplicaciones reales con temas oscuros (ejemplo: discord). Presenta elementos esteticos como hovers,transiciones, etc... ya vistos en prácticas anteriores.
+* Un bonito apartado estético minimalista inspirado en aplicaciones reales con temas oscuros (ejemplo: Discord). Presenta elementos estéticos como hovers,transiciones, etc... ya vistos en prácticas anteriores.
 
-* Tiene una conexion previa http que impide que el usuario entre con el nombre reservado de servidor u otros usuarios ya conectados
+* Tiene una conexión previa HTTP que impide que el usuario entre con el nombre reservado de servidor u otros usuarios ya conectados
 
-* Permite una comunicacion de mensajes privados entre los usuarios.
+* Permite una comunicación de mensajes privados entre los usuarios.
 
 * Presenta una alerta en los chats cuando el usuario tiene mensajes pendientes de leer
 
 * Los comandos /help funcionan en todos los chats
 
-* La letra enter permite mandar el mensaje sin tener que pulsar el boton
+* La letra enter permite mandar el mensaje sin tener que pulsar el botón
 
-* Sonido al recibir un mensaje que NO sea procedente del servidor (ya que puede llegar a ser molesto tener tener un sonido cada vez que alguien se conecta/desconecta)
+* Sonido al recibir un mensaje que NO sea procedente del servidor (ya que puede llegar a ser molesto tener un sonido cada vez que alguien se conecta/desconecta)
 
 # Manual de usuario
 
-## Descarga del codigo e inicio de la aplicacion
-Para poder abrir la aplicacion, primero deberás descargarte el siguiente software/codigo:
+## Descarga del código e inicio de la aplicación
+Para poder abrir la aplicación, primero deberás descargarte el siguiente software/código:
 
-1. Instala nodejs en tu ordenador, puedes hacerlo a traves del siguiente [enlace](https://nodejs.org/es)
+1. Instala Node.js en tu ordenador, puedes hacerlo a través del siguiente [enlace](https://nodejs.org/es)
 
-2. Descarga la carpeta P3 del repositorio en local e instala la aplicacion junto a todas sus dependencias. Para ello, abre una terminal en el directorio de la carpeta y escribe "npm i".
+2. Descarga la carpeta P3 del repositorio en local e instala la aplicación junto a todas sus dependencias. Para ello, abre una terminal en el directorio de la carpeta y escribe "npm i".
 
 3. Abre el servidor, esto lo puedes hacer escribiendo en la terminal "npm start" o si lo prefieres "node server.js"
 
-4. Por ultimo, puedes acceder a la aplicacion introduciendo en cualquier navegador moderno (Chrome,Firefox,etc...) la URL: http://localhost:9000/
+4. Por último, puedes acceder a la aplicación introduciendo en cualquier navegador moderno (Chrome,Firefox,etc...) la URL: http://localhost:9000/
 
-## Demostracion de las diversas caracteristicas de la web
-Al cargar la pagina, lo primero que prodremos ver es un menu de log-in donde nos pedirá que introduzcamos un nombre de usuario. Podremos iniciar sesion con cualquier nombre menos "server,alguna variante de mayusculas/minusculas de este o un nombre ya escogido por otro usuario previamente.
+## Demostración de las diversas características de la web
+Al cargar la página, lo primero que podremos ver es un menú de log-in donde nos pedirá que introduzcamos un nombre de usuario. Podremos iniciar sesión con cualquier nombre menos "server, alguna variante de mayúsculas/minúsculas de este o un nombre ya escogido por otro usuario previamente.
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P3/wiki/f2.png)
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P3/wiki/f3.png)
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P3/wiki/f4.png)
 
-Al iniciar sesion, nos encontraremos con una interfaz de usuario que por defecto se situa en el chat general. Ahi el servidor , dependiendo de la hora a la que nos conectemos nos saludará con
+Al comenzar sesión, nos encontraremos con una interfaz de usuario que por defecto se sitúa en el chat general. Ahí el servidor , dependiendo de la hora a la que nos conectemos, nos saludará con
 
 * "Buenos dias" (6am - 13pm) 
 * "Buenas tardes" (13pm - 21pm) 
@@ -46,35 +46,35 @@ Al iniciar sesion, nos encontraremos con una interfaz de usuario que por defecto
 
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P3/wiki/f5.png)
 
-A medida que otros usuarios se vayan conectando, estos apareceran en la barra lateral. Podremos comunicarnos con ellos tanto de manera grupal (por el grupo general) o de manera privada como se muestra en el siguiente video.
+A medida que otros usuarios se vayan conectando, estos aparecerán en la barra lateral. Podremos comunicarnos con ellos tanto de manera grupal (por el grupo general) o de manera privada, como se muestra en el siguiente video.
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P3/wiki/g1.gif)
 
 Cabe destacar pequeños detalles como:
-* Existe un aviso de mensajes no leidos al lado del chat correspondiente que desaparece cuando entras en el chat.
-* Se puede utilizar la tecla "enter" para mandar el mensaje mas rápido sin tener que pulsar el boton 
+* Existe un aviso de mensajes no leídos al lado del chat correspondiente que desaparece cuando entras en el chat.
+* Se puede utilizar la tecla "enter" para mandar el mensaje más rápido sin tener que pulsar el botón 
 
 
-Por supuesto, el servidor nos avisará por el chat general no solo cuando un usuario se conecte sino también cuando estos se desconecten.
+Por supuesto, el servidor nos avisará por el chat general no solo cuando un usuario se conecte, sino también cuando estos se desconecten.
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P3/wiki/f8.png)
 
-Tambien, y en todos los chats, podremos hacer uso de los comandos "/help", donde el servidor nos mostrará la siguiente información: 
+También, y en todos los chats, podremos hacer uso de los comandos "/help", donde el servidor nos mostrará la siguiente información: 
 * /help: Mostrará una lista con todos los comandos soportados
 * /list: Devolverá el número de usuarios conectados
 * /hello: El servidor nos devolverá el saludo
 * /date: Nos devolverá la fecha
 
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P3/wiki/g2.gif)
-Como se puede comprobar, esta informacion es completamente invisible a los usuarios y ademas cuenta con un sistema de comandos cercano al usuario,por ejemplo
+Como se puede comprobar, esta información es completamente invisible a los usuarios y además cuenta con un sistema de comandos cercano al usuario, por ejemplo.
 
 * Si el usuario utiliza un comando no reconocido, el servidor lo detecta y le da una recomendación
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P3/wiki/f6.png)
 
-* El usuario esta solo en la comunicacion, el mensaje de /list cambia
+* El usuario está solo en la comunicación, el mensaje de /list cambia
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P3/wiki/f7.png)
 
-En el lado del servidor, tambien podemos encontrar un apartado gráfico que muestra los distintos mensajes recibidos con colores:
+En el lado del servidor, también podemos encontrar un apartado gráfico que muestra los distintos mensajes recibidos con colores:
 
-* Mensajes de conexion y desconexion de usuarios.
+* Mensajes de conexión y desconexión de usuarios.
 
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P3/wiki/f9.png)
 
@@ -87,19 +87,19 @@ En el lado del servidor, tambien podemos encontrar un apartado gráfico que mues
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P3/wiki/f11.png)
 
 # Documentación técnica
-El proyecto destaca por utilizar una comunicacion de chats altamente basada en sockets, sin embargo, la página principal de log-in esta establecida bajo una conexion http tradicional, por lo que el flujo de protocolos es el siguiente:
+El proyecto destaca por utilizar una comunicación de chats altamente basada en sockets, sin embargo, la página principal de log-in está establecida bajo una conexión http tradicional, por lo que el flujo de protocolos es el siguiente:
 
 1. Vista de log-in --> Http
-2. Se acepta la conexion, pasa a la vista de CHAT --> Se realiza una petición Http "Handover" para establecer la comunicacion con sockets
-3. El resto de mensajes ya utilizara el protocolo sockets.
+2. Se acepta la conexión, pasa a la vista de CHAT --> Se realiza una petición HTTP "Handover" para establecer la comunicación con sockets
+3. El resto de mensajes ya utilizará el protocolo sockets.
 
 
-El servidor ha sido creado utilizando Node.js en combinación con las librerías http (para el manejo de peticiones http) y fs (para la lectura de archivos), además de hacer uso de la librería Express, la cual agiliza el desarrollo y automatización de la aplicación. Ademas, para la comunicación de sockets se utilizará la librería "socket.io". También se ha empleado la biblioteca "colors" para cambiar el color de los logs en la terminal del servidor, mejorando así la interfaz de usuario de manera visual.
+El servidor ha sido creado usando Node.js en combinación con las librerías HTTP (para el manejo de peticiones HTTP) y fs (para la lectura de archivos), además de hacer uso de la librería Express, la cual agiliza el desarrollo y automatización de la aplicación. Además, para la comunicación de sockets se usará la librería "socket.io". También se ha empleado la biblioteca "colors" para cambiar el color de los logs en la terminal del servidor, mejorando así la interfaz de usuario de manera visual.
 
-En el cliente se ha utilizado la combinacrión de html,css y js para generar y gestionar la interfaz de usuario front.
+En el cliente se ha utilizado la combinación de html,css y js para generar y gestionar la interfaz de usuario front.
 
 ### Vista de Log in
-La vista log-in como se mencionó antes, se encarga de gestionar que los nuevos usuarios que se quieran conectar no escojan un nombre de usuario que este siendo usado por otro usuario ni tampoco ninguna combinacion de mayusculas/minusculas de "server", ya que es un nombre reservado. Para esta comunicación previa, se ha decidido utilizar el protocolo HTTP en la url "/login" como se puede ver en el siguiente codigo:
+La vista log-in como se mencionó antes, se encarga de gestionar que los nuevos usuarios que se quieran conectar no escojan un nombre de usuario que este siendo usado por otro usuario ni tampoco ninguna combinación de mayúsculas/minúsculas de "server", ya que es un nombre reservado. Para esta comunicación previa, se ha decidido utilizar el protocolo HTTP en la url "/login" como se puede ver en el siguiente código:
  
 <pre>
 <code>
@@ -130,18 +130,18 @@ app.post('/login', (req, res) => {
 </code>
 </pre>
 
-Como se puede observar, el servidor responderá con un error en caso de que el nombre de usuario no sea válido. Sin embargo, en caso contrario, responderá con el contenido HTML de la vista del chat, el cual fue leído de forma sincrónica y almacenado previamente en una constante al iniciar la sesión. A partir de aqui, y de manera automatica, se debería iniciar la conexión socket.
+Como se puede observar, el servidor responderá con un error en caso de que el nombre de usuario no sea válido. Sin embargo, en caso contrario, responderá con el contenido HTML de la vista del chat, el cual fue leído de forma sincrónica y almacenado previamente en una constante al iniciar la sesión. A partir de aqui, y de manera automática, se debería iniciar la conexión socket.
 
-Los mensajes de socket con los que se comunican el cliente y el servidor se hacen a través de "eventos", los cuales tienen la función de clasificar los mensajes de manera que puedan ser procesados correctamente, tanto en el lado del servidor como en el del cliente. Es por ello que estas comunicaciones suelen tener una estructura de:
+Los mensajes de socket con los que se comunican el cliente y el servidor se hacen a través de “eventos”, los cuales tienen la función de clasificar los mensajes de manera que puedan ser procesados correctamente, tanto en el lado del servidor como en el del cliente. Es por ello que estas comunicaciones suelen tener una estructura de:
 
 1. Se emiten desde una de las partes a un evento
 2. La otra parte escucha ese evento (punto de escucha) y genera la correspondiente respuesta.
 
-Los eventos utilizados en la comunicacion son los siguientes:
+Los eventos utilizados en la comunicación son los siguientes:
 
-* connect: Se utiliza al inicio de de la comunicación, no suele hacer nada mas importante que activar los listeners al resto de eventos ya que las funciones tradicionalmente asociadas a este evento se han movido a "connect_login"
+* connect: Se utiliza al inicio de la comunicación, no suele hacer nada más importante que activar los listeners al resto de eventos, ya que las funciones tradicionalmente asociadas a este evento se han movido a "connect_login"
 
-* connect_login: Este evento sustituye en funciones al evento "connect" pero su existencia se debe a la limitacion de que el handover de cambio de HTTP a SOCKET no permite la transmision de información extra entre servidor y el cliente. Esto se tradujó en un problema para gestionar el estado de la sesión del usuario cuya información era almacenada en el cliente desde el login http a el chat socket ya que el primer evento que se activa cuando se hace el cambio a socket viene dado por parte del servidor y no del cliente. Para evitarlo, se ha utilizado este segundo envento que es llamado nada mas se inicia la conexión (utilizando una escucha el evento "connect") emitiendo el nombre de usuario para poder iniciar la conexión correctamente. Este sería el evento desde el cliente.
+* connect_login: Este evento sustituye en funciones al evento "connect" pero su existencia se debe a la limitación de que el handover de cambio de HTTP a SOCKET no permite la transmisión de información extra entre servidor y el cliente. Esto se tradujo en un problema para gestionar el estado de la sesión del usuario, cuya información era almacenada en el cliente desde el login http a el chat socket, ya que el primer evento que se activa cuando se hace el cambio a socket viene dado por parte del servidor y no del cliente. Para evitarlo, se ha utilizado este segundo evento que es llamado nada más se inicia la conexión (utilizando una escucha el evento "connect") emitiendo el nombre de usuario para poder iniciar la conexión correctamente. Este sería el evento desde el cliente.
 
 `
 socket.on("connect", () => {
@@ -149,7 +149,7 @@ socket.on("connect", () => {
 });  
 `
 
-Y este sería el evento desde el servidor, el cual recibe la información de log in y actualiza la información de la lista de usuarios conectados a traves del evento "chatList" y emitiendo un mensaje al chat general informando a los usuarios personalmente. La lista de los usuarios conectados es alamacenado en formato tupla de manera que se contiene [nombreDeUsuario, id] ya que será importante relacionar ambos en eventos futuros.
+Y este sería el evento desde el servidor, el cual recibe la información de login y actualiza la información de la lista de usuarios conectados a través del evento "chatList" y emitiendo un mensaje al chat general informando a los usuarios personalmente. La lista de los usuarios conectados es almacenado en formato dupla de manera que se contiene [nombreDeUsuario, id] ya que será importante relacionar ambos en eventos futuros.
 
 <pre>
 <code>
@@ -181,7 +181,7 @@ socket.on("connect_login", (msg)=> {
 
 
 
-* disconnect: Este evento solo es manejado desde el servidor ya que, al no tener el cliente otra forma de cerrar sesión mas que cerrar la pagina, nunca se le mostraria ningun tipo de feedback. Este evento maneja la lista de clientes activos a traves del evento chatList e informa a los usuarios personalmente a traves de un mensaje en el chat general.
+* disconnect: Este evento solo es manejado desde el servidor, ya que, al no tener el cliente otra forma de cerrar sesión más que cerrar la página, nunca se le mostraría ningún tipo de feedback. Este evento maneja la lista de clientes activos a través del evento chatList e informa a los usuarios personalmente a través de un mensaje en el chat general.
 
 <pre>
 <code>
@@ -202,13 +202,13 @@ socket.on('disconnect', function(){
 </code>
 </pre>
 
-* message: Este evento es el de mayor importancia ya que todas las comunicaciones de mensajes se realizan a través de este evento, por lo que ha sido necesario generar y manejar una estructura un poco mas compleja y relacionada con la arquitectura front:
+* message: Este evento es el de mayor importancia ya que todas las comunicaciones de mensajes se realizan a través de este evento, por lo que ha sido necesario generar y manejar una estructura un poco más compleja y relacionada con la arquitectura front:
 
-1. El cliente, para almacenar el contenido de los distintos chats que le llegan lo almacena en un objeto "CHAT_DATABASE" , el cual almacena el contenido de las distintas conversaciones en un formato diccionario que sigue la siguiente estructura:
+1. El cliente, para almacenar el contenido de los distintos chats que le llegan, lo almacena en un objeto "CHAT_DATABASE" , el cual almacena el contenido de las distintas conversaciones en un formato diccionario que sigue la siguiente estructura:
 
                                      `ID_USUARIO : [Array con los mensajes recibidos y transmitidos]`
 
-De forma que, globalmente, CHAT_DATABASE contenga la información alamcenada en la estructura:
+De forma que, globalmente, CHAT_DATABASE contenga la información almacenada en la estructura:
 
                                       `{ {ID1:[]} , {ID2:[]} ,{ID3:[]} ,{ID4:[]} ... }`
 
@@ -236,9 +236,9 @@ Llega el mensaje:
 
    * B.2 Se cambia el ID_DESTINO por el ID del usuario que envio el mensaje para que el cliente pueda reconocerlo (es más seguro que identificarlo solo por su nombre de usuario). Se transmite el mensaje a ID_DESTINO.
 
-   * B.3 ID_DESTINO reconoce el mensaje, lo configura en formato HTML y lo añade en su objeto CHAT_DATABASE en el ID asociado al usuario. Si su STATE coincide con ID del mensaje se actualizará el display, mientras que sino, se activará un contador de mensajes no leídos.
+   * B.3 ID_DESTINO reconoce el mensaje, lo configura en formato HTML y lo añade en su objeto CHAT_DATABASE en el ID asociado al usuario. Si su STATE coincide con ID del mensaje, se actualizará el display, mientras que si no, se activará un contador de mensajes no leídos.
 
-Tambien, no todos los mensajes son re-enviables ya que el servidor esta pensado para que los mensajes que comienzan "/" sean manejados como comandos especiales. Estos comandos están pensados para ser respondidos como mensajes del servidor de manera visible SOLO para el usuario que ha escrito el mensaje. Por ello, el servidor analizará solo el primer carácter de todos los mensajes que le llega para saber si tiene que introducir estas respuestas especificas. Estas son manejadas desde "spetialCommands"
+También, no todos los mensajes son re-enviables ya que el servidor está pensado para que los mensajes que comienzan "/" sean manejados como comandos especiales. Estos comandos están pensados para ser respondidos como mensajes del servidor de manera visible SOLO para el usuario que ha escrito el mensaje. Por ello, el servidor analizará solo el primer carácter de todos los mensajes que le llega para saber si tiene que introducir estas respuestas especificas. Estas son manejadas desde "spetialCommands"
 
 <pre>
 <code>
@@ -286,7 +286,7 @@ function spetialCommands(comand, socket , name ,channel){
 </pre>
 </code>
 
-Al ser una respuesta del servidor (como las de bienvenida,conexión y deconexión), cabe destacar que su estructura será similar a la siguiente:
+Al ser una respuesta del servidor (como las de bienvenida, conexión y desconexión), cabe destacar que su estructura será similar a la siguiente:
 
 `ID_DESTINO, server, Contenido_mensaje`
 
@@ -330,7 +330,7 @@ socket.on("message", (msg)=>{
 
 En este apartado se verán otras secciones del código asociadas a funcionalidades menores.
 
-* Mensajes con hora: Como habrás podido comprobar, la hora de emsión de los mensajes. Esto se calcula gracias a las siguientes líneas de código presentes en los clientes:
+* Mensajes con hora: Como habrás podido comprobar, la hora de emisión de los mensajes. Esto se calcula gracias a las siguientes líneas de código presentes en los clientes:
 
 <pre>
 function getDate(){
@@ -379,7 +379,7 @@ function showMesageData(msg , id){
 </pre>
 
 
-* Excepcionalmente, la estructura del mensaje se puede extender añadiendo una "flag" más, transmitida especificamente con los mensajes de desconexion, pero puede ser reutilizada para posibles futuras funcionalidades. Actualmente se utiliza ocupando un valor "disconnect" para manejar un mensaje de alerta por parte del servidor cuando , el STATE del front esta fijado en una conversación privada y el usuario de desconecta. Hace referencia a las siguientes líneas del punto de escucha "message" del front.
+* Excepcionalmente, la estructura del mensaje se puede extender añadiendo una "flag" más, transmitida específicamente con los mensajes de desconexión, pero puede ser reutilizada para posibles futuras funcionalidades. Actualmente, se utiliza ocupando un valor "disconnect" para manejar un mensaje de alerta por parte del servidor cuando , el STATE del front está fijado en una conversación privada y el usuario se desconecta. Hace referencia a las siguientes líneas del punto de escucha "message" del front.
 
 <pre>
 let flag = msg[3]
@@ -397,4 +397,6 @@ let flag = msg[3]
 
 ## License 
 Este proyecto tiene una licencia CC-By-SA
+
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P0/wiki/licencia.png)
+
