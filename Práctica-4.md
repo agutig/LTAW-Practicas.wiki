@@ -2,7 +2,18 @@
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P4/wiki/f1.png)
 
 # Introducción
-En esta práctica se pide al usuario dotar al servidor de la P3 de una interfaz de usuario a traves de una aplicacion de escritorio realizado con el framework/libreria "electron.js"
+En esta práctica se pide al usuario dotar al servidor de la P3 de una interfaz de usuario a traves de una aplicacion de escritorio realizado con el framework/libreria "electron.js". Además de ser funcional, se pide que el usuario muestre información relativa a la arquitectura de la aplicación (version de node, chrome y electron), además de mostrar la ULR a la que los clientes deben conectarse para chatear y un boton que envia mensajes de prueba desde el servidor al cliente. Además de todo lo indicado anteriormente, se han introducido las siguientes mejoras:
+
+* Presenta todas las mejoras previas introducidas en la P3
+* Presenta un bonito y trabajado apartado gráfico con la misma estética que la P3
+* La url también se muestra en formato QR
+* El servidor tiene una recreación completa del front, por lo que además de mandar el mensaje de prueba, también puede escribir sus propios mensajes y firmarlos como el servidor.
+
+* Se ha introducido un icono a la aplicación
+* Se ha generado un empaquetado de la aplicación para sistemas linux
+
+
+
 
 # **Manual de usuario**
 
