@@ -39,7 +39,7 @@ También, puedes seguirme/agregarme a mi [LinkedIn](https://www.linkedin.com/in/
 | Hardware   | CPU |RAM|Graphic card |OS |
 |---------   |-------|------|------|------|
 | Ordenador 1 |i7-4770 @3.4GHz(8CPUs)|8Gb DDR3|GTX 970|Windows 10 Home|
-| Ordenador 2 |i7-TODO|16GB DDR4  |  TODO  |Ubuntu 22.04.1 LTS |
+| Ordenador 2 |i7 |16GB DDR4  |  TODO  |Ubuntu 22.04.1 LTS |
 | Ordenador 3 | i5  |16GB DDR4  |  GeForce 645  |  Ubuntu 22.04.1 LTS |
 
 #### **Software:**
@@ -65,4 +65,5 @@ También, puedes seguirme/agregarme a mi [LinkedIn](https://www.linkedin.com/in/
 
 ## Licencia 
 Este proyecto tiene una licencia CC-By-SA
+
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P0/wiki/licencia.png)
