@@ -252,3 +252,6 @@ Muchas grácias por tomarte el tiempo en visitar mis prácticas de la asignatura
 
 * [1Productivity](https://github.com/agutig/1Productivity_code)  : Es una aplicación web completamente front que utiliza la librería react.js (la cual puede ser un poco más compleja de utilizar en comparación con con html,js y css vanila). Consiste en una aplicación de organización de tares/ proyectos rápidos de un dia o unas semanas, en un estilo minimalista y agil, con un montón de funcionalidades chulas (Yo la uso para organizarme las temporadas de examenes). Al ser completamente front, la puedes ver y utilizar [aqui!](https://agutig.github.io/1productivity/)
  
+## License 
+Este proyecto tiene una licencia CC-By-SA
+![](https://github.com/agutig/LTAW-Practicas/blob/main/P0/wiki/licencia.png)
