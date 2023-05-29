@@ -11,16 +11,14 @@ En esta práctica se pide que se realice una extensión de la [Pŕactica 1](http
 
 - Al hacer click en las sugerencias de la barra de búsqueda puedes ir diectamente a la página de producto.
 
-- La barra de búsqueda y el footer siguen una estructura de componentes reutilizables, esto permite que puedan ser reutilizados en todas las vistas con sencillez.
-
-- La barra de búsqueda funciona también en el header del la página del producto, la cesta de la compra y el perfil del usuario
+- La barra de búsqueda y el footer siguen una estructura de componentes reutilizables, esto permite que puedan ser reutilizados en todas las vistas con sencillez. De esata forma, la barra de búsqueda funciona también en el header del la página del producto, la cesta de la compra y el perfil del usuario...
 
 - Se ha añadido una página intermedia en el buscador cuando se busca sin utilizar la recomendacion de un articulo:
     - Si solo hay un resultado posible, lleva directamente a esa página
     - La busqueda coincide con algunos elemenos --> Se muestran
     - La busqueda no coincide, sale un mensaje de error
 
-- Desde el carrito de la compra se permite modificar la cantidad de elementos que se va a compar
+- Desde el carrito de la compra se permite modificar la cantidad y eliminar productos
 
 - 4 usuarios añadidos : root, guti, jbalvin, Guillermo del toro. Todos menos root (que se considera una cuenta especial) son clientes de la página web y han dejado comentarios acordes al contexto. Toda la información relativa a los usuarios esta contenida en la base de datos, incluidos los comentarios.
 
@@ -31,12 +29,13 @@ En esta práctica se pide que se realice una extensión de la [Pŕactica 1](http
     - No tienes ningun producto en la lista
     - La cesta de la compra en si
 
-- Dar varias veces al boton de añadir al carrito, SI aumenta el numero de productos en el carrito
 
 - Introducidos un control de stock completo:
     - Cuando se hace una compra se actualiza el stock del JSON
     - No te deja comprar mas del stock disponible
     - La página de producto tiene un contador de stock que se va reduciendo segun va añadiendo productos al carrito, si tienes cookies de ese producto se tienen en cuenta (se reserva esa cantidad de productos hasta que se realice la compra o elimine ese producto del carrito).
+
+    - Dar varias veces al boton de añadir al carrito, SI aumenta el numero de productos en el carrito
 
 # Manual de usuario
 
