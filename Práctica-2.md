@@ -1,28 +1,28 @@
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/header.png)
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f1.png)
 # Intro
-En esta práctica se pide que se realice una extensión de la [Pŕactica 1](https://github.com/agutig/LTAW-Practicas/wiki/Pr%C3%A1ctica-1) en la que se pide que se incorporen una base de datos que contenga registrados los productos de la tienda, un sistema de sesion de usuarios que les permita realizar pedidos y una barra de busqueda de los productos que realice sugerencias.
+En esta práctica se pide que se realice una extensión de la [Pŕactica 1](https://github.com/agutig/LTAW-Practicas/wiki/Pr%C3%A1ctica-1) en la que se pide que se incorporen una base de datos que contenga registrados los productos de la tienda, un sistema de sesión de usuarios que les permita realizar pedidos y una barra de búsqueda de los productos que realice sugerencias.
 
 
-#### Mejoras
-- Se mantienen todas las mejoras de la p1
+#### **Mejoras**
+- Se mantienen todas las mejoras de la p1.
 
-- Se ha alargado el numero de productos en la web hasta 12
+- Se ha alargado el numero de productos en la web hasta 12.
 
-- Al hacer click en las sugerencias puedes ir diectamente a la pagina de producto
+- Al hacer click en las sugerencias puedes ir diectamente a la página de producto.
 
-- La barra de busqueda y el footer siguen una estructura de componentes reutilizables, esto permite que puedan ser reutilizados en todas las vistas con sencillez.
+- La barra de búsqueda y el footer siguen una estructura de componentes reutilizables, esto permite que puedan ser reutilizados en todas las vistas con sencillez.
 
-- La barra de busqueda funciona tambien en el header del la pagina del producto, la cesta de la compra y el perfil del usuario
+- La barra de busqueda funciona tambien en el header del la página del producto, la cesta de la compra y el perfil del usuario
 
-- Se ha añadido una pagina intermedia en el buscador cuando se busca sin utilizar la recomendacion de un articulo:
-    - Si solo hay un resultado posible, lleva directamente a esa pagina
+- Se ha añadido una página intermedia en el buscador cuando se busca sin utilizar la recomendacion de un articulo:
+    - Si solo hay un resultado posible, lleva directamente a esa página
     - La busqueda coincide con algunos elemenos --> Se muestran
     - La busqueda no coincide, sale un mensaje de error
 
 - Desde el carrito de la compra se permite modificar la cantidad de elementos que se va a compar
 
-- 4 usuarios añadidos : root, guti, jbalvin, Guillermo del toro. Todos menos root (que se considera una cuenta especial) siguen el lore de la pagina web ya que han dejado comentarios.
+- 4 usuarios añadidos : root, guti, jbalvin, Guillermo del toro. Todos menos root (que se considera una cuenta especial) siguen el lore de la página web ya que han dejado comentarios.
 
 - Las cookies del carrito se guardan cuando el usuario desloguea, de esta manera cuando vuelve a iniciar sesion, recuerda que estaba guardado en el carro
 
@@ -36,12 +36,12 @@ En esta práctica se pide que se realice una extensión de la [Pŕactica 1](http
 - Introducidos pequeños detalles de control de stock
     - Cuando se hace una compra se actualiza el stock del JSON
     - No te deja comprar mas del stock disponible
-    - La pagina de producto tiene un contador de stock que se va reduciendo segun va añadiendo productos al carrito,
+    - La página de producto tiene un contador de stock que se va reduciendo segun va añadiendo productos al carrito,
       si tienes cookies de ese producto se tienen en cuenta.
 
 # Manual de usuario
 
-## Descarga del codigo e inicio de la aplicacion
+## **Descarga del codigo e inicio de la aplicacion**
 Para poder abrir la aplicacion, primero deberás descargarte el siguiente software/codigo:
 
 1. Instala nodejs en tu ordenador, puedes hacerlo a traves del siguiente [enlace](https://nodejs.org/es)
@@ -50,21 +50,21 @@ Para poder abrir la aplicacion, primero deberás descargarte el siguiente softwa
 
 3. Por ultimo, puedes acceder a la aplicacion introduciendo en cualquier navegador moderno (Chrome,Firefox,etc...) la URL: http://localhost:9000/
 
-## Demostracion de las diversas caracteristicas de la web
+## **Demostración de las diversas caracteristicas de la web**
 De manera similar a la practica anterior, al cargar el recurso raiz aparece tras una animacion de desvanecimiento, los cuatro productos mas lujosos de la tienda junto a un header que incluye una barra de busqueda, un boton para hacer login y un carrito de la compra. Si navegamos a lo largo de la web, podemos encontrar que se han expandido hasta 12 productos en dos categorias nuevas: gama media y gama baja
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/g1.gif)
 
-Desde la barra de busqueda, podremos buscar productos que nos interesen. Segun vayamos escribiendo los productos empezarán a surgirnos recomendaciones.
+Desde la barra de búsqueda, podremos buscar productos que nos interesen. Segun vayamos escribiendo los productos empezarán a surgirnos recomendaciones.
 Como se puede ver en el siguiente video, existen 4 comportamientos de la barra de buqueda:
 
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/g2.gif)
 
-* Se reciben varias sugerencias, se pulsa sobre una --> Se va a la pagina de producto directamente
-* Se reciben varias sugerencias, se pulsa el boton lupa --> Se va una pagina intermedia con los resultados
-* Se recibe solo una sugerencia, si se pulsa la lupa --> Se va directamente a la pagina de producto
-* No hay ninguna sugerencia y se pulsa la lupa --> La pagina intermedia devuelve una foto de un gato triste indicando que no se tiene el producto.
+* Se reciben varias sugerencias, se pulsa sobre una --> Se va a la página de producto directamente
+* Se reciben varias sugerencias, se pulsa el boton lupa --> Se va una página intermedia con los resultados
+* Se recibe solo una sugerencia, si se pulsa la lupa --> Se va directamente a la página de producto
+* No hay ninguna sugerencia y se pulsa la lupa --> La página intermedia devuelve una foto de un gato triste indicando que no se tiene el producto.
 
-Como se puede ver, la barra de busqueda funciona en todas las vistas en las que se encuentra. Tambien, cabe destacar que se puede realizar una busqueda por **categoria** pulsando los distintos botones localizados en el subheader , y en el apartado de categorias de la pagina principal.
+Como se puede ver, la barra de busqueda funciona en todas las vistas en las que se encuentra. Tambien, cabe destacar que se puede realizar una busqueda por **categoria** pulsando los distintos botones localizados en el subheader , y en el apartado de categorias de la página principal.
 
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f2.png)
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f3.png)
@@ -73,7 +73,7 @@ Una vez explicado el mecanismo de busqueda se puede pasar a la compra de los dis
 
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/g3.gif)
 
-Para iniciar sesión, podemos acceder a una pagina login pulsando en el boton "login" en el header, necesitaremos un nombre y contraseña por lo que hay que utilizar cualquiera de las siguientes propuestas.
+Para iniciar sesión, podemos acceder a una página login pulsando en el boton "login" en el header, necesitaremos un nombre y contraseña por lo que hay que utilizar cualquiera de las siguientes propuestas.
 
 * Nombre: guti    || contraseña: password
 * Nombre: root    || contraseña: root
@@ -82,13 +82,13 @@ Para iniciar sesión, podemos acceder a una pagina login pulsando en el boton "l
  
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/g4.gif)
 
-Una vez iniciado sesión, el usuario podrá recuperar su carrito actual y terminar la compra que desea. La pagina del carrito habrá cambiado y ahora nos permite hacer ajustes en las cantidades del pedido siempre y cuando el stock maximo del producto lo permita (por ejemplo, solo hay dos unidades de Oppo y no nos deja comprar más). Tambien se le pedirá que introduzca dirección y tarjeta de crédito como requisito indispensable para poder finalizar la compra correctamente. Cabe subrayar que como mejora, se ha añadido una funcion boton "X" que permite eliminar los productos del carrito. También si el usuario se desconecta, el servidor almacenará sus cookies en la base de datos y las recuperará cuando el usuario vuelva a iniciar sesión aunque cambie de dispositivo.
+Una vez iniciado sesión, el usuario podrá recuperar su carrito actual y terminar la compra que desea. La página del carrito habrá cambiado y ahora nos permite hacer ajustes en las cantidades del pedido siempre y cuando el stock maximo del producto lo permita (por ejemplo, solo hay dos unidades de Oppo y no nos deja comprar más). Tambien se le pedirá que introduzca dirección y tarjeta de crédito como requisito indispensable para poder finalizar la compra correctamente. Cabe subrayar que como mejora, se ha añadido una funcion boton "X" que permite eliminar los productos del carrito. También si el usuario se desconecta, el servidor almacenará sus cookies en la base de datos y las recuperará cuando el usuario vuelva a iniciar sesión aunque cambie de dispositivo.
 
-Por ultimo, se presenta el siguiente gif mostrando un flujo de uso de la tienda mencionando las mejoras previas con el fin de dar una vision global, destacando ademas que gracias al header, se puede acceder tanto al carrito como a las busquedas en todas las vistas de la pagina.
+Por ultimo, se presenta el siguiente gif mostrando un flujo de uso de la tienda mencionando las mejoras previas con el fin de dar una vision global, destacando ademas que gracias al header, se puede acceder tanto al carrito como a las busquedas en todas las vistas de la página.
 
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/g5.gif)
 
-¡Te envito a que te descargues el codigo y lo pruebes tu mismx! La pagina esta llena de pequeños detalles y secretos que harán tu experiencia mas amena. Como por ejemplo: Tanto en la base de datos como en main, se puede ver que JBalvin afirma haber comprado todo el stock de un movil. Si inicias sesion con su cuenta, puedes ver el pedido de verdad.
+¡Te envito a que te descargues el codigo y lo pruebes tu mismx! La página esta llena de pequeños detalles y secretos que harán tu experiencia mas amena. Como por ejemplo: Tanto en la base de datos como en main, se puede ver que JBalvin afirma haber comprado todo el stock de un movil. Si inicias sesion con su cuenta, puedes ver el pedido de verdad.
 
 # Documentación técnica
 
@@ -117,7 +117,7 @@ Como se ha explicado anteriormente, aunque tienda pueda aparentar que tiene much
 
 A su vez, estas dos péticiones se dividen en dos tipos:
 
-* Utilizan un método GET: Para peticiones de paginas con html dinámico (página de inicio, producto, carrito...) y peticiones AJAX simples cuya información se puede pasar a través de los parámetros de la URL porque no ocupan mucho o no son datos sensibles (Barra de busqueda)
+* Utilizan un método GET: Para peticiones de páginas con html dinámico (página de inicio, producto, carrito...) y peticiones AJAX simples cuya información se puede pasar a través de los parámetros de la URL porque no ocupan mucho o no son datos sensibles (Barra de busqueda)
 
 * Utilizan el método POST: Para comunicaciones desde el cliente al servidor que contienen gran cantidad de datos y son pasados en formato JSON (por ejemplo "/purchase" a la hora de realizar la compra) o son datos sensibles que por protección NO deberían ir en la URL (por ejemplo, el envio de datos de log in)
 
@@ -171,7 +171,7 @@ Dentro de estos puntos de escucha, se analizará y procesará la información de
 
 De esta manera, posteriormente se puede gestionar la vista del carrito separándo la información de cada producto con ":" , volver a realizar una separación con "_"  y finalmente indentificar el producto y stock existosamente.
 
-  * Funciones de acceso a la base de datos: Funciones varias que a traves de la informacion obtenida en la petición hacen consultas a la base de datos y responden en forma de estructura.
+  * **Funciones de acceso a la base de datos**: Funciones varias que a traves de la informacion obtenida en la petición hacen consultas a la base de datos y responden en forma de estructura.
 
       * checkUser: Comprueba si las credenciales del usuario (nombre y contraseña son correctos)
       * findUserByTag: Devuelve todos los datos de un usuario cuando se le pasa su userName
@@ -181,32 +181,32 @@ De esta manera, posteriormente se puede gestionar la vista del carrito separánd
       * checkIDExists: Devuelve un booleano indicando si el producto que se busca (por id) existe en la base de datos.
 
 
-* Funciones de manejo de vistas: Estas funciones son llamadas cuando el usuario quiere acceder a una vista y sus datos tienen que ser cargados dinámicamente. Se caracterizan por manejar el HTML en formato "plantilla" localizados en la carpeta "front" e inyectarles código html de acuerdo a los datos  enviados en la petición. De este tipo de funciones destacan:
+* **Funciones de manejo de vistas**: Estas funciones son llamadas cuando el usuario quiere acceder a una vista y sus datos tienen que ser cargados dinámicamente. Se caracterizan por manejar el HTML en formato "plantilla" localizados en la carpeta "front" e inyectarles código html de acuerdo a los datos  enviados en la petición. De este tipo de funciones destacan:
 
-    * manageCart (Asincrona): Maneja la vista del carrito "cart.html", inyectando como componentes html cargados desde "cartProduct.html", los distintos productos.A continuación muestro el codigo de ambos archivos html, junto con un ejemplo de las componentes inyectadas.
+    * _manageCart_ (Asincrona): Maneja la vista del carrito "cart.html", inyectando como componentes html cargados desde "cartProduct.html", los distintos productos.A continuación muestro el codigo de ambos archivos html, junto con un ejemplo de las componentes inyectadas.
 
     ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f6.png)   
     ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f6_2.png)
 
     ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f5.png)
 
-     Luego en la funcion, se leen ambos archivos html y se modífican dinámicamente reemplazando la información correspondiente o insertando dinamicamente mas elementos html definidos en javascript.
+     Luego en la función, se leen ambos archivos html y se modífican dinámicamente reemplazando la información correspondiente o insertando dinamicamente mas elementos html definidos en javascript.
  
     ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f7.png)
 
-    * manageProfilePage: Maneja la pagina de usuario (profile.html), cargando sus datos personales y ademas gestiona los diversos pedidos desde la base de datos introduciendolos como componentes inyectables del archivo "orderTemplates.html" .
+    * _manageProfilePage_: Maneja la página de usuario (profile.html), cargando sus datos personales y ademas gestiona los diversos pedidos desde la base de datos introduciendolos como componentes inyectables del archivo "orderTemplates.html" .
 
      ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f8.png)
 
-    * manageSearchPage: Manejan los datos de la pagina intermedia de busqueda, actualizandola con los resultados y sugerencias a los inputs del usuario. Principalmente gestiona dos tipos de vistas: Cuando la busqueda coincide con algun producto y cuando no.
+    * _manageSearchPage_: Manejan los datos de la página intermedia de busqueda, actualizandola con los resultados y sugerencias a los inputs del usuario. Principalmente gestiona dos tipos de vistas: Cuando la busqueda coincide con algun producto y cuando no.
 
     ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f9.png)
 
-    * manageMain: Manejan los datos página principal (index.html), especialmente los bloques de los 12 divs que contienen a los 12 productos ya que su informacion (Nombre del producto, slogan , imagen e id) son cargados desde la base de datos
+    * _manageMain_: Manejan los datos página principal (index.html), especialmente los bloques de los 12 divs que contienen a los 12 productos ya que su informacion (Nombre del producto, slogan , imagen e id) son cargados desde la base de datos
 
     ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f10.png)
 
-    * manageProductData: Maneja la vista de los diversos productos cogiendo el html "product.html" y reemplazando la informacion correspondiente con los datos de producto asociados, extraidos de la base de datos. Tambien, a traves de las cookies, es capaz de reservar una cantidad de stock para ser comprado cuando esta presente en el carrito, impidiendo asi comprar más de las unidades necesarias. La reserva de stock se reinicia si se eliminan productos del carrito.
+    * _manageProductData_: Maneja la vista de los diversos productos cogiendo el html "product.html" y reemplazando la informacion correspondiente con los datos de producto asociados, extraidos de la base de datos. Tambien, a traves de las cookies, es capaz de reservar una cantidad de stock para ser comprado cuando esta presente en el carrito, impidiendo asi comprar más de las unidades necesarias. La reserva de stock se reinicia si se eliminan productos del carrito.
 
     ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f11.png)
 
@@ -233,31 +233,31 @@ Esto se debe a que el header y el footer también siguen una estructura de compo
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f14.png)
 
 
-## FRONT-END
+## **FRONT-END**
 El front end principalmente se caracteriza por realizar peticiones AJAX al servidor y manejar la respuesta de forma adecuada, llevando a otras vistas. modificando/insertando los elementos html, etc... Todo se maneja desde los archivos js en el lado del cliente que podemos encontrar en la carpeta front>code:
 
-* index.js: Maneja la pagina principal. Es símilar al explicado en la práctica 1.
-* login.js: Contiene una única función encargada de enviar al servidor los datos de login del usuario a través de una petición AJAX POST
-* cart.js: Maneja las funciones asociadas a la vista carrito entre las cuales se encuentran:
+* **index.js**: Maneja la página principal. Es símilar al explicado en la práctica 1.
+* **login.js**: Contiene una única función encargada de enviar al servidor los datos de login del usuario a través de una petición AJAX POST
+* **cart.js**: Maneja las funciones asociadas a la vista carrito entre las cuales se encuentran:
  
-    * loadDOMdata: función que se encarga de actualizar las referencias a los distintos objetos contenidos en el DOM, es llamada cuando la página añade/elimina distintas componentes del html. Simplemente evita errores menores
+    * _loadDOMdata_: función que se encarga de actualizar las referencias a los distintos objetos contenidos en el DOM, es llamada cuando la página añade/elimina distintas componentes del html. Simplemente evita errores menores
 
-    * updateTotal: Actualiza el precio total a pagar segun se maneja el stock de los productos desde la página
+    * _updateTotal_: Actualiza el precio total a pagar segun se maneja el stock de los productos desde la página
 
-    * deleteProduct: Realiza una peticion Ajax al servidor con el fin de actualizar la cookie del carrito y eliminar el producto de ella. Tambien elimina el codigo html asociado al componente producto a eliminar.
+    * _deleteProduct_: Realiza una peticion Ajax al servidor con el fin de actualizar la cookie del carrito y eliminar el producto de ella. Tambien elimina el codigo html asociado al componente producto a eliminar.
 
-     *sendPurchase: Maneja toda la acción de realizar la compra, desde forzar al usuario a introducir todos los datos correctamente, enviar la petición AJAX, mostrar al usuario la correspondiente respuesta.
+    * _sendPurchase_: Maneja toda la acción de realizar la compra, desde forzar al usuario a introducir todos los datos correctamente, enviar la petición AJAX, mostrar al usuario la correspondiente respuesta.
 
-* product_page.js: Es el código js asociado a la página de producto. Contiene diversas funciones relacionadas con el manejo del carrusel de fotos como se explicó en la wiki de la P1 y también presenta una funcion "buyButton" que envia una petición AJAX con el fin de que el servidor actualice las cookies de carrito con el nuevo stock del producto comprado. Esto es especialmente importante ya que al hacer esto, reserva ese stock hasta que libere eliminando el producto en la vista carrito o se realice la compra y actualice la base de datos.
+* **product_page.js**: Es el código js asociado a la página de producto. Contiene diversas funciones relacionadas con el manejo del carrusel de fotos como se explicó en la wiki de la P1 y también presenta una funcion "buyButton" que envia una petición AJAX con el fin de que el servidor actualice las cookies de carrito con el nuevo stock del producto comprado. Esto es especialmente importante ya que al hacer esto, reserva ese stock hasta que libere eliminando el producto en la vista carrito o se realice la compra y actualice la base de datos.
 
-* profile.js: Contiene una única y pequeña función asociada al boton "cerrar sesión" que envia una peticion AJAX al usuario con el fin de cerrar la sesión del usuario a traves de actualizar las cookeies de userName.
+* **profile.js**: Contiene una única y pequeña función asociada al boton "cerrar sesión" que envia una peticion AJAX al usuario con el fin de cerrar la sesión del usuario a traves de actualizar las cookeies de userName.
 
 
-* searchbar.js: Contiene dos funciones principales relacionadas con la barra de busqueda:
+* **searchbar.js**: Contiene dos funciones principales relacionadas con la barra de busqueda:
 
-    * searchPreview: Es una funcion asociada a el evento de cambio de la barra y se encarga de realizar peticiones AJAX al servidor cada vez que el usuario escriba algo con mas de tres carácteres. El servidor responderá con un JSON con una lista de los nombres e id de los productos relacionados con esa busqueda (comparando el nombre) . Finalmente, esta función gestiona la respuesta inyectando código html (botones) que muestre las sugerencias al usuario debajo de la barra de busqueda.
+    * _searchPreview_: Es una funcion asociada a el evento de cambio de la barra y se encarga de realizar peticiones AJAX al servidor cada vez que el usuario escriba algo con mas de tres carácteres. El servidor responderá con un JSON con una lista de los nombres e id de los productos relacionados con esa busqueda (comparando el nombre) . Finalmente, esta función gestiona la respuesta inyectando código html (botones) que muestre las sugerencias al usuario debajo de la barra de busqueda.
 
-    * productSearch: Se activa cuando el usuario clickea el boton lupa, realizando asi una petición ajax al servidor que busca los productos correspondientes. Dependiendo de la respuesta se maneja dos comportamientos: Te lleva a la pagina intermedia de búsqueda y te muestra los resultados o solo hay un resultado posible por lo que te lleva directamente a su página de producto.
+    * _productSearch_: Se activa cuando el usuario clickea el boton lupa, realizando asi una petición ajax al servidor que busca los productos correspondientes. Dependiendo de la respuesta se maneja dos comportamientos: Te lleva a la página intermedia de búsqueda y te muestra los resultados o solo hay un resultado posible por lo que te lleva directamente a su página de producto.
 
 
 Se que ha tenido que ser duro leer toda esta documentación técnica pero lo he intentado cubrir todo de la manera mas amena 😅
