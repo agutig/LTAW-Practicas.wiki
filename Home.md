@@ -49,8 +49,9 @@ También, puedes seguirme/agregarme a mi [LinkedIn](https://www.linkedin.com/in/
 
 ### Este proyecto se ha hecho con:
 
-Entornos de desarrollo: Visual studio, Git.
-Código: Node.js (javascript), html, css, javascript, npm, electron y otras librerías...
+- Entornos de desarrollo: Visual studio, Git.
+
+- Código: Node.js (javascript), html, css, javascript, npm, electron y otras librerías...
 
 ## Links
 
