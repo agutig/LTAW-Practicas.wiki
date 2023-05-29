@@ -23,7 +23,7 @@ En mi caso en concreto, elegí una tienda de moviles ya que considero que es bas
         * Los botones son clickeables, "inicio" lleva a la página principal, el resto, al igual que los apartados de categorias invocan htmls inexistentes y fuerzan un error.
 
     * Hacer click en el logo del header (tanto en la página de producto como en la principal) te permiten acceder a la pantalla principal
-    * Se ha añadido un carrusel de opiniones en movimiento (ajustables con los botones) para simular una tienda mas real
+    * Se ha añadido un carrusel de opiniones en movimiento (ajustables con los botones) para simular una tienda más real
 
 (Se hace especial hincapié en las mejoras estéticas ya que estas se mantendrán en las siguientes prácticas y se indicarán de manera más resumida)
 
@@ -53,7 +53,7 @@ En ella podemos localizar:
 
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P1/wiki/f3.png)
 
-* Los cuatro productos principales junto con un boton "saber mas", que al pulsarlo nos llevará a la página estática correspondiente.Todos los productos tienen su propia página de producto excepto "OPPO Find N2 FLip", que esta pensado para forzar un error 404 en la web. En el siguiente gif se muestra todo el ciclo de vida de la aplicacion desde el recurso raiz:
+* Los cuatro productos principales junto con un boton "saber más", que al pulsarlo nos llevará a la página estática correspondiente.Todos los productos tienen su propia página de producto excepto "OPPO Find N2 FLip", que esta pensado para forzar un error 404 en la web. En el siguiente gif se muestra todo el ciclo de vida de la aplicacion desde el recurso raiz:
 
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P1/wiki/g1.gif)
 
