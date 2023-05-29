@@ -28,7 +28,7 @@ Para poder abrir la aplicacion, primero deberás descargarte el siguiente softwa
 
 2. Descarga la carpeta P3 del repositorio en local e instala la aplicacion junto a todas sus dependencias. Para ello, abre una terminal en el directorio de la carpeta y escribe "npm i".
 
-3. Abre el servidor, esto lo puedes hacer escribiendo en la terminal "npm start" o si lo prefieres "node chat.js"
+3. Abre el servidor, esto lo puedes hacer escribiendo en la terminal "npm start" o si lo prefieres "node server.js"
 
 4. Por ultimo, puedes acceder a la aplicacion introduciendo en cualquier navegador moderno (Chrome,Firefox,etc...) la URL: http://localhost:9000/
 
