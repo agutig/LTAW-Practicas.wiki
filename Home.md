@@ -32,6 +32,13 @@ También, puedes seguirme/agregarme a mi [LinkedIn](https://www.linkedin.com/in/
 * Castellano (Nativo)
 * Inglés (B1)
 
+### Lenguajes de programación:
+
+* Python
+* Javascript (junto con html y css) 
+* C++
+* Kotlin & Swift
+
 ## Descripción técnica
 
 ### Este proyecto está corriendo en:
