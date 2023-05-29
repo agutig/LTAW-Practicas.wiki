@@ -1,1 +1,1 @@
-Ordenador
+![](https://github.com/agutig/LTAW-Practicas/blob/main/P0/wiki/Logo_URJC.png)
