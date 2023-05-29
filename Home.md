@@ -1,7 +1,8 @@
 # LTAW
 
+![](https://github.com/agutig/LTAW-Practicas/blob/main/P0/wiki/header.png)
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P0/wiki/Logo_URJC.png)
-![](https://github.com/agutig/LTAW-Practicas/blob/main/P0/wiki/backLogo.png)
+
 
 Este proyecto está dedicado al desarrollo de las prácticas necesarias de la asignatura **_"LTAW"_** impartida por la URJC.
 Esta asignatura está enfocada al desarrollo de tecnologías web fullstack desde principalmente la perspectiva del backend.
