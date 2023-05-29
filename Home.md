@@ -42,7 +42,8 @@ Puedes conocer más sobre mis habilidades viendo otros proyectos en este github.
 
 #### **Software:**
 
-Web browsers: Google chrome, Firefox.
+* Web browsers: Google chrome, Firefox.
+* SO: Ubuntu, Windows 10
 
 ### Este proyecto se ha hecho con:
 
