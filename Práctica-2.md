@@ -1,6 +1,7 @@
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/header.png)
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f1.png)
-# Intro
+
+# Introducción
 En esta práctica se pide que se realice una extensión de la [Pŕactica 1](https://github.com/agutig/LTAW-Practicas/wiki/Pr%C3%A1ctica-1) en la que se pide que se incorporen una base de datos que contenga registrados los productos de la tienda, un sistema de sesión de usuarios que les permita realizar pedidos y una barra de búsqueda de los productos que realice sugerencias.
 
 
@@ -32,24 +33,24 @@ En esta práctica se pide que se realice una extensión de la [Pŕactica 1](http
 
 - Introducidos un control de stock completo:
     - Cuando se hace una compra se actualiza el stock del JSON
-    - No te deja comprar mas del stock disponible
+    - No te deja comprar más del stock disponible
     - La página de producto tiene un contador de stock que se va reduciendo segun va añadiendo productos al carrito, si tienes cookies de ese producto se tienen en cuenta (se reserva esa cantidad de productos hasta que se realice la compra o elimine ese producto del carrito).
 
     - Dar varias veces al boton de añadir al carrito, SI aumenta el numero de productos en el carrito
 
 # Manual de usuario
 
-## **Descarga del codigo e inicio de la aplicacion**
-Para poder abrir la aplicacion, primero deberás descargarte el siguiente software/codigo:
+## **Descarga del codigo e inicio de la aplicación**
+Para poder abrir la aplicación, primero deberás descargarte el siguiente software/codigo:
 
 1. Instala nodejs en tu ordenador, puedes hacerlo a través del siguiente [enlace](https://nodejs.org/es)
 
 2. Descarga la carpeta P2 del repositorio en local, abre una terminal en ella y escribe "node tienda.js". Esto abrirá el servidor.
 
-3. Por ultimo, puedes acceder a la aplicacion introduciendo en cualquier navegador moderno (Chrome,Firefox,etc...) la URL: http://localhost:9000/
+3. Por ultimo, puedes acceder a la aplicación introduciendo en cualquier navegador moderno (Chrome,Firefox,etc...) la URL: http://localhost:9000/
 
 ## **Demostración de las diversas caracteristicas de la web**
-De manera similar a la practica anterior, al cargar el recurso raiz aparece tras una animacion de desvanecimiento, los cuatro productos mas lujosos de la tienda junto a un header que incluye una barra de busqueda, un boton para hacer login y un carrito de la compra. Si navegamos a lo largo de la web, podemos encontrar que se han expandido hasta 12 productos en dos categorias nuevas: gama media y gama baja
+De manera similar a la practica anterior, al cargar el recurso raiz aparece tras una animacion de desvanecimiento, los cuatro productos más lujosos de la tienda junto a un header que incluye una barra de busqueda, un boton para hacer login y un carrito de la compra. Si navegamos a lo largo de la web, podemos encontrar que se han expandido hasta 12 productos en dos categorias nuevas: gama media y gama baja
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/g1.gif)
 
 Desde la barra de búsqueda, podremos buscar productos que nos interesen. Segun vayamos escribiendo los productos empezarán a surgirnos recomendaciones.
@@ -67,7 +68,7 @@ Como se puede ver, la barra de busqueda funciona en todas las vistas en las que 
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f2.png)
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f3.png)
 
-Una vez explicado el mecanismo de busqueda se puede pasar a la compra de los distintos productos y la realizacion de pedidos. Si intentamos realizar un pedido sin mas, ¡el carrito nos alertará de que no hemos iniciado sesión! (como se puede ver en el siguiente gif).
+Una vez explicado el mecanismo de busqueda se puede pasar a la compra de los distintos productos y la realizacion de pedidos. Si intentamos realizar un pedido sin más, ¡el carrito nos alertará de que no hemos iniciado sesión! (como se puede ver en el siguiente gif).
 
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/g3.gif)
 
@@ -82,23 +83,23 @@ Para iniciar sesión, podemos acceder a una página login pulsando en el boton "
 
 Una vez iniciado sesión, el usuario podrá recuperar su carrito actual y terminar la compra que desea. La página del carrito habrá cambiado y ahora nos permite hacer ajustes en las cantidades del pedido siempre y cuando el stock maximo del producto lo permita (por ejemplo, solo hay dos unidades de Oppo y no nos deja comprar más). También se le pedirá que introduzca dirección y tarjeta de crédito como requisito indispensable para poder finalizar la compra correctamente. Cabe subrayar que como mejora, se ha añadido una funcion boton "X" que permite eliminar los productos del carrito. También si el usuario se desconecta, el servidor almacenará sus cookies en la base de datos y las recuperará cuando el usuario vuelva a iniciar sesión aunque cambie de dispositivo.
 
-Por ultimo, se presenta el siguiente gif mostrando un flujo de uso de la tienda mencionando las mejoras previas con el fin de dar una vision global, destacando ademas que gracias al header, se puede acceder tanto al carrito como a las busquedas en todas las vistas de la página.
+Por ultimo, se presenta el siguiente gif mostrando un flujo de uso de la tienda mencionando las mejoras previas con el fin de dar una vision global, destacando además que gracias al header, se puede acceder tanto al carrito como a las busquedas en todas las vistas de la página.
 
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/g5.gif)
 
-¡Te envito a que te descargues el codigo y lo pruebes tu mismx! La página esta llena de pequeños detalles y secretos que harán tu experiencia mas amena. Como por ejemplo: Tanto en la base de datos como en main, se puede ver que JBalvin afirma haber comprado todo el stock de un movil. Si inicias sesión con su cuenta, puedes ver el pedido de verdad.
+¡Te envito a que te descargues el codigo y lo pruebes tu mismx! La página esta llena de pequeños detalles y secretos que harán tu experiencia más amena. Como por ejemplo: Tanto en la base de datos como en main, se puede ver que JBalvin afirma haber comprado todo el stock de un movil. Si inicias sesión con su cuenta, puedes ver el pedido de verdad.
 
 # Documentación técnica
 
 Coge aire...
 
-A diferencia de la P1, el peso tecnico de la aplicacion recae en el back ya que destaca por tener que gestionar la gran cantidad de peticiones AJAX de los usuarios, manejar en tiempo real la base de datos (representada con un JSON) y manejar las correspondientes vistas a través de HTML inyectable. Empezemos explicando el directorio:
+A diferencia de la P1, el peso tecnico de la aplicación recae en el back ya que destaca por tener que gestionar la gran cantidad de peticiones AJAX de los usuarios, manejar en tiempo real la base de datos (representada con un JSON) y manejar las correspondientes vistas a través de HTML inyectable. Empezemos explicando el directorio:
 
 * "front" : Es una carpeta que contiene todo el contenido accesible por el cliente, destacando los html de las distintas vistas, su corresponiente codigo  y estilo (subcarpetas code y style) e imagenes. En general, los html en esta carpeta destacan por ser "minimalistas" y aparentemente sin sentido, pero esto se debe a que presentan una arquitectura de html dinámico manejado *principalmente* por el servidor (Hay excepciones que estos elementos dinamicos son majeados desde el front).
 
 * "tienda.js" : Es el fichero javascript que contiene el codigo del servidor. Destaca por tener tres tipos de funciones distintas: Puntos de escucha a urls, manejadores de datos y manejadores de vistas. Estos serán explicados y desglosados posteriormente.
 
-* "tienda.json": Es un fichero JSON que hace funciones de base de datos. Este es leido (de manera sincrona) desde el servidor nada mas iniciar y contiene la informacion relativa a los distintos productos (array products) y a los clientes (array clients). Cada array esta formado principalmente por objetos del tipo producto o cliente respectivamente que siguien la siguiente estructura:
+* "tienda.json": Es un fichero JSON que hace funciones de base de datos. Este es leido (de manera sincrona) desde el servidor nada más iniciar y contiene la informacion relativa a los distintos productos (array products) y a los clientes (array clients). Cada array esta formado principalmente por objetos del tipo producto o cliente respectivamente que siguien la siguiente estructura:
 
   * product --> { "name" , "id" , "category" , "marca" , "stock", "slogan", "descripcion" , "characteristics" , "img":[]}   
   * cliente --> { "userName" , "password" , "name" , "email" , "image", "cart", "review" , "pedidos":[ {productos:[[]] , dta:{direccion ,card, user} }} 
@@ -122,7 +123,7 @@ A su vez, estas dos péticiones se dividen en dos tipos:
 
 Dentro de estos puntos de escucha, se analizará y procesará la información de las distintas peticiones realizadas por los clientes a través de las funciones de manejo de datos, y en caso de necesitar ser utilizada en una vista dinamica del html, se utilizrá esta información para modificar el html antes de ser respondido al usuario.
 
-* Manejo de datos: Dentro del coódigo de los puntos de escucha, gran parte del código se destina a procesar la peticion (cabeceras, cookies, contenido...) para posteriormente formular una respuesta en forma de texto, html o JSON. Si la petición formulada se puede procesar con sencillez es posible que se escriba todo su código dentro del punto de escucha, sin embargo, lo mas habitual es encontrarlo organizado en funciones específicas que se repiten a lo largo de las distintas peticiones y mantienen el código organizado. Aqui te muestro las más importantes.
+* Manejo de datos: Dentro del coódigo de los puntos de escucha, gran parte del código se destina a procesar la peticion (cabeceras, cookies, contenido...) para posteriormente formular una respuesta en forma de texto, html o JSON. Si la petición formulada se puede procesar con sencillez es posible que se escriba todo su código dentro del punto de escucha, sin embargo, lo más habitual es encontrarlo organizado en funciones específicas que se repiten a lo largo de las distintas peticiones y mantienen el código organizado. Aqui te muestro las más importantes.
 
    * Acceso a los contenidos de la petición: La peticion contiene la información que el usuario manda al servidor, antes de manejarla hay que extraerla.Para ello, dependiendo de si se ha utilizado un método GET (la iformación esta contenida en la URL) o un POST, utilizaremos:
 
@@ -188,11 +189,11 @@ De esta manera, posteriormente se puede gestionar la vista del carrito separánd
 
     ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f5.png)
 
-     Luego en la función, se leen ambos archivos html y se modífican dinámicamente reemplazando la información correspondiente o insertando dinamicamente mas elementos html definidos en javascript.
+     Luego en la función, se leen ambos archivos html y se modífican dinámicamente reemplazando la información correspondiente o insertando dinamicamente más elementos html definidos en javascript.
  
     ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f7.png)
 
-    * _manageProfilePage_: Maneja la página de usuario (profile.html), cargando sus datos personales y ademas gestiona los diversos pedidos desde la base de datos introduciendolos como componentes inyectables del archivo "orderTemplates.html" .
+    * _manageProfilePage_: Maneja la página de usuario (profile.html), cargando sus datos personales y además gestiona los diversos pedidos desde la base de datos introduciendolos como componentes inyectables del archivo "orderTemplates.html" .
 
      ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f8.png)
 
@@ -224,7 +225,7 @@ Además, como habrás podido comprobar, todas las vistas presentan las siguiente
 </pre>
 
 
-Esto se debe a que el header y el footer también siguen una estructura de componentes reutilizables que son inyectados en todas las vistas. Su html (searchbar.html , footer.html)  es leído de manera sincrona nada mas iniciar el server y es almacenado en las constantes SEARCHBAR y FOOTER. El codigo especialmente maneja la información relativa al header ya que su apariencia y funcionalidad debe cambiar segun el estado de la sesión del usuario ,ademas de mantenerse funcional en todas las vistas, ya que lo contienen. La complejidad del header hace que su estructura de componente vaya mas allá de su estructura html y también presente un código js propio y separado en un fichero aparte (searchbar.js).Esta arquitectura permite que el header sea completamente funcional en todas las vistas facilitando su desarrollo al ser reutilizable y no tener que ser introducido a meno. A continuación muestro tanto su estructura html.
+Esto se debe a que el header y el footer también siguen una estructura de componentes reutilizables que son inyectados en todas las vistas. Su html (searchbar.html , footer.html)  es leído de manera sincrona nada más iniciar el server y es almacenado en las constantes SEARCHBAR y FOOTER. El codigo especialmente maneja la información relativa al header ya que su apariencia y funcionalidad debe cambiar segun el estado de la sesión del usuario ,además de mantenerse funcional en todas las vistas, ya que lo contienen. La complejidad del header hace que su estructura de componente vaya más allá de su estructura html y también presente un código js propio y separado en un fichero aparte (searchbar.js).Esta arquitectura permite que el header sea completamente funcional en todas las vistas facilitando su desarrollo al ser reutilizable y no tener que ser introducido a meno. A continuación muestro tanto su estructura html.
 
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f12.png)
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P2/wiki/f13.png)
@@ -253,12 +254,12 @@ El front end principalmente se caracteriza por realizar peticiones AJAX al servi
 
 * **searchbar.js**: Contiene dos funciones principales relacionadas con la barra de busqueda:
 
-    * _searchPreview_: Es una funcion asociada a el evento de cambio de la barra y se encarga de realizar peticiones AJAX al servidor cada vez que el usuario escriba algo con mas de tres carácteres. El servidor responderá con un JSON con una lista de los nombres e id de los productos relacionados con esa busqueda (comparando el nombre) . Finalmente, esta función gestiona la respuesta inyectando código html (botones) que muestre las sugerencias al usuario debajo de la barra de busqueda.
+    * _searchPreview_: Es una funcion asociada a el evento de cambio de la barra y se encarga de realizar peticiones AJAX al servidor cada vez que el usuario escriba algo con más de tres carácteres. El servidor responderá con un JSON con una lista de los nombres e id de los productos relacionados con esa busqueda (comparando el nombre) . Finalmente, esta función gestiona la respuesta inyectando código html (botones) que muestre las sugerencias al usuario debajo de la barra de busqueda.
 
     * _productSearch_: Se activa cuando el usuario clickea el boton lupa, realizando asi una petición ajax al servidor que busca los productos correspondientes. Dependiendo de la respuesta se maneja dos comportamientos: Te lleva a la página intermedia de búsqueda y te muestra los resultados o solo hay un resultado posible por lo que te lleva directamente a su página de producto.
 
 
-Se que ha tenido que ser duro leer toda esta documentación técnica pero lo he intentado cubrir todo de la manera mas amena 😅
+Se que ha tenido que ser duro leer toda esta documentación técnica pero lo he intentado cubrir todo de la manera más amena 😅
 
 ## Licencia  
 Este proyecto tiene una licencia CC-By-SA
