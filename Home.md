@@ -62,6 +62,6 @@ Código: Node.js (javascript), html, css, javascript, npm, electron y otras libr
 * [Visual Studio](https://code.visualstudio.com/)
 * [Git](https://git-scm.com/)
 
-## License 
+## Licencia 
 Este proyecto tiene una licencia CC-By-SA
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P0/wiki/licencia.png)
