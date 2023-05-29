@@ -1,6 +1,5 @@
 
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P0/wiki/header.png)
-![](https://github.com/agutig/LTAW-Practicas/blob/main/P0/wiki/Logo_URJC.png)
 
 # LTAW
 Este proyecto está dedicado al desarrollo de las prácticas necesarias de la asignatura **_"LTAW"_** impartida por la URJC.
