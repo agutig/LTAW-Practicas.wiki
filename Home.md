@@ -1,8 +1,8 @@
 
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P0/wiki/header.png)
 
-# LTAW : LABORATORIO DE TECNOLOGIAS AUDIOVISUALES EN LA WEB
-Este proyecto está dedicado al desarrollo de las prácticas necesarias de la asignatura **_"LTAW"_** (LABORATORIO DE TECNOLOGIAS AUDIOVISUALES EN LA WEB) impartida por la URJC.Esta asignatura está enfocada al desarrollo de tecnologías web fullstack desde principalmente la perspectiva del backend.
+# LTAW : LABORATORIO DE TECNOLOGÍAS AUDIOVISUALES EN LA WEB
+Este proyecto está dedicado al desarrollo de las prácticas necesarias de la asignatura **_"LTAW"_** (LABORATORIO DE TECNOLOGÍAS AUDIOVISUALES EN LA WEB) impartida por la URJC. Esta asignatura está enfocada al desarrollo de tecnologías web fullstack desde principalmente la perspectiva del backend.
 
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P0/wiki/node.jpg)
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P0/wiki/triada.png)
@@ -18,15 +18,15 @@ Este proyecto está dedicado al desarrollo de las prácticas necesarias de la as
 ## Sobre mi.
 Soy un joven estudiante de la URJC que cursa un grado especializado en sonido e imagen dentro del área de _telecomunicaciones_. Mi experiencia profesional se centra en el campo de las telecomunicaciones. Además, poseo conocimientos e interés en áreas relacionadas como el desarrollo de software y la teoría de la señal.
 
-Me encuentro en la fase final de la carrera de Ingeniería de Telecomunicaciones, especialidad en sistemas audiovisuales. Actualmente estoy trabajando en mi proyecto fin de carrera en el entorno ROS2.
+Me encuentro en la fase final de la carrera de Ingeniería de Telecomunicaciones, especialidad en sistemas audiovisuales. Actualmente, estoy trabajando en mi proyecto fin de carrera en el entorno ROS2.
 
-Posteriormente cursaré el Doble Máster en Ingeniería de Telecomunicación (habilitante) y en Teoría de la Señal y Comunicaciones.
+Posteriormente, cursaré el Doble Máster en Ingeniería de Telecomunicación (habilitante) y en Teoría de la Señal y Comunicaciones.
 
-Puedes conocer más sobre mis habilidades viendo otros proyectos en este github. Personalmente, te recomiendo mis siguientes proyectos:
+Puedes conocer más sobre mis habilidades viendo otros proyectos en este GitHub. Personalmente, te recomiendo mis siguientes proyectos:
 
 1. [1Productivity](https://github.com/agutig/1Productivity_code): Aplicación front-end para la gestión de productividad.
-2. [Paquet Sniffer](https://github.com/agutig/Complete_Python_Packet_Sniffer) : Un sniffer de paquetes general para python.
-3. [Minimalist local web server](https://github.com/agutig/MLWS--Minimalist-Local-web-server- ): Un servidor local web con tecnología de enciptación.
+2. [Packet Sniffer](https://github.com/agutig/Complete_Python_Packet_Sniffer) : Un sniffer de paquetes general para Python.
+3. [Minimalist local web server](https://github.com/agutig/MLWS--Minimalist-Local-web-server- ): Un servidor local web con tecnología de encriptación.
 
 ## Descripción técnica
 
@@ -47,8 +47,8 @@ Puedes conocer más sobre mis habilidades viendo otros proyectos en este github.
 
 ### Este proyecto se ha hecho con:
 
-Software: Visual studio, Git.
-Código: Node.js (javascript), html, css, javascript, npm, electron y otras librerias...
+Entornos de desarrollo: Visual studio, Git.
+Código: Node.js (javascript), html, css, javascript, npm, electron y otras librerías...
 
 ## Links
 
@@ -56,7 +56,7 @@ Código: Node.js (javascript), html, css, javascript, npm, electron y otras libr
 * [Download Ubuntu:](https://ubuntu.com/download/desktop)
 * [Download Windows (10 or 11)](https://www.microsoft.com/es-es/windows?r=1)
 
-#### Escosistema de desarrollo.
+#### Ecosistema de desarrollo.
 * [Visual Studio](https://code.visualstudio.com/)
 * [Git](https://git-scm.com/)
 
