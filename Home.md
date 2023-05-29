@@ -47,7 +47,8 @@ Puedes conocer más sobre mis habilidades viendo otros proyectos en este github.
 
 ### Este proyecto se ha hecho con:
 
-Software: Visual studio, Git 
+Software: Visual studio, Git.
+Código: Node.js (javascript), html, css, javascript, npm, electron y otras librerias...
 
 ## Links
 
