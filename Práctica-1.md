@@ -1,5 +1,5 @@
-#Práctica 1
-![](https://github.com/agutig/LTAW-Practicas/blob/main/P0/wiki/header.png)
+# Práctica 1
+![](https://github.com/agutig/LTAW-Practicas/blob/main/P1/wiki/header.png)
 
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P1/wiki/f2.png)
 # Introducción
