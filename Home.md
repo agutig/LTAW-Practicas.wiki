@@ -45,7 +45,7 @@ También, puedes seguirme/agregarme a mi [LinkedIn](https://www.linkedin.com/in/
 #### **Software:**
 
 * Web browsers: Google chrome, Firefox.
-* SO: Ubuntu, Windows 10
+* SO: Ubuntu, Windows 10, Windows 11
 
 ### Este proyecto se ha hecho con:
 
