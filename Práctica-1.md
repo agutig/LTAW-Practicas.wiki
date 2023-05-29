@@ -27,12 +27,16 @@ En mi caso en concreto, elegí una tienda de móviles ya que considero que es ba
 
 (Se hace especial hincapié en las mejoras estéticas ya que estas se mantendrán en las siguientes prácticas y se indicarán de manera más resumida)
 
-* Páginas de producto
+* **Páginas de producto**
 
     * Carrusel de hasta 3 imágenes por producto que pueden ser ajustadas con los botones dados
     * Botón de "Añadir al carrito" con animación que pide una página inaccesible, invocando un error.
 
+* **Mejoras BACK**
 
+    *Se ha añadido el recurso /ls . Al solicitarse ,se generará una página html al vuelo (dinámica) con un listado de todos los ficheros que están en la misma carpeta que nuestra página principal.
+
+ 
 # Manual de usuario
 
 ## **Descarga del código e inicio de la aplicación**
