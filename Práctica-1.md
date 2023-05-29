@@ -3,24 +3,24 @@
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P1/wiki/f2.png)
 
 # Introducción
-Esta práctica implica desarrollar una aplicación web estática que simula una pequeña tienda con 4 productos disponibles. El front-end está construido utilizando HTML, CSS y JavaScript vanilla mientras que el servidor backend esta basado en Node.js y se encarga de leer y entregar al usuario todos los archivos estáticos necesarios durante la navegación del sitio. Esta práctica será posteriormente continuada y expandida en la. [Pŕactica 2](https://github.com/agutig/LTAW-Practicas/wiki/Pr%C3%A1ctica-2)
+Esta práctica implica desarrollar una aplicación web estática que simula una pequeña tienda con 4 productos disponibles. El front-end está construido utilizando HTML, CSS y JavaScript vanilla mientras que el servidor backend está basado en Node.js y se encarga de leer y entregar al usuario todos los archivos estáticos necesarios durante la navegación del sitio. Esta práctica será posteriormente continuada y expandida en la. [Práctica 2](https://github.com/agutig/LTAW-Practicas/wiki/Pr%C3%A1ctica-2)
 
-En mi caso en concreto, elegí una tienda de moviles ya que considero que es bastante versatil a la hora de realizar su diseño web y cumplí con todas las especificaciones indicadas y las siguientes mejoras:
+En mi caso en concreto, elegí una tienda de móviles ya que considero que es bastante versátil a la hora de realizar su diseño web y cumplí con todas las especificaciones indicadas y las siguientes mejoras:
 
 #### Mejoras front end
 
 * **Página principal**
     * Animación de arranque (los elementos van apareciendo progresivamente cuando se carga la página principal)
-    * Animación de scroll : Los elementos van apareciendo segun se va haciendo scroll hasta que progresivamente son visibles en pantalla
+    * Animación de scroll : Los elementos van apareciendo según se va haciendo scroll hasta que progresivamente son visibles en pantalla
     * Animaciones hover y activate para los botones
     * Animaciones hover y activate para divs
     * Animaciones de gradientes de colores para textos y botones
     * fav.ico añadido
-    * Se ha añadido un apartado "categorías" para simular la apariencia de una tienda de verdad
+    * Se ha añadido un apartado “categorías” para simular la apariencia de una tienda de verdad
         * Las categorías son clickeables pero solo llevan a la página de error 404 (útil para probarlo)
 
     * Se ha añadido un header y un footer (que se mantienen en la página de los productos)
-        * Los botones son clickeables, "inicio" lleva a la página principal, el resto, al igual que los apartados de categorias invocan htmls inexistentes y fuerzan un error.
+        * Los botones son clickeables, "inicio" lleva a la página principal, el resto, al igual que los apartados de categorías invocan htmls inexistentes y fuerzan un error.
 
     * Hacer click en el logo del header (tanto en la página de producto como en la principal) te permiten acceder a la pantalla principal
     * Se ha añadido un carrusel de opiniones en movimiento (ajustables con los botones) para simular una tienda más real
@@ -30,39 +30,39 @@ En mi caso en concreto, elegí una tienda de moviles ya que considero que es bas
 * Páginas de producto
 
     * Carrusel de hasta 3 imágenes por producto que pueden ser ajustadas con los botones dados
-    * Boton de "Añadir al carrito" con animación que pide una página inaccesible, invocando un error.
+    * Botón de "Añadir al carrito" con animación que pide una página inaccesible, invocando un error.
 
 
 # Manual de usuario
 
-## **Descarga del codigo e inicio de la aplicación**
-Para poder abrir la aplicacion, primero deberás descargarte el siguiente software/codigo:
+## **Descarga del código e inicio de la aplicación**
+Para poder abrir la aplicación, primero deberás descargarte el siguiente software/código:
 
-1. Instala nodejs en tu ordenador, puedes hacerlo a traves del siguiente [enlace](https://nodejs.org/es)
+1. Instala Node.js en tu ordenador, puedes hacerlo a través del siguiente [enlace](https://nodejs.org/es)
 
 2. Descarga la carpeta P1 del repositorio en local, abre una terminal en ella y escribe "node tienda.js". Esto abrirá el servidor.
 
-3. Por ultimo, puedes acceder a la aplicacion introduciendo en cualquier navegador moderno (Chrome,Firefox,etc...) la URL: http://localhost:9000/
+3. Por último, puedes acceder a la aplicación introduciendo en cualquier navegador moderno (Chrome,Firefox,etc...) la URL: http://localhost:9000/
 
-## **Demostración de las diversas caracteristicas de la web**
-Una vez introducimos la url, se iniciará una animación estética que ira progresivamente mostrando los elementos de la vista, tras unos pocos segundos obtendremos la siguiente pantalla de inicio:
+## **Demostración de las diversas características de la web**
+Una vez introducimos la URL, se iniciará una animación estética que irá progresivamente mostrando los elementos de la vista, tras unos pocos segundos obtendremos la siguiente pantalla de inicio:
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P1/wiki/f2.png)
 
 En ella podemos localizar:
-* Un header, el cual presenta varios botones ("Inicio, "alta gama", "mid range"...). Todos los botones al pulsarlos llevan a una página de error 404 excepto por el boton de "inicio" y el logotipo que al pulsarlos llevan al recurso raiz.
+* Un header, el cual presenta varios botones ("Inicio, "alta gama", "mid range"...). Todos los botones al pulsarlos llevan a una página de error 404 excepto por el botón de "inicio" y el logotipo que al pulsarlos llevan al recurso raiz.
 
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P1/wiki/f3.png)
 
-* Los cuatro productos principales junto con un boton "saber más", que al pulsarlo nos llevará a la página estática correspondiente.Todos los productos tienen su propia página de producto excepto "OPPO Find N2 FLip", que esta pensado para forzar un error 404 en la web. En el siguiente gif se muestra todo el ciclo de vida de la aplicacion desde el recurso raiz:
+* Los cuatro productos principales junto con un botón "saber más", que al pulsarlo nos llevará a la página estática correspondiente.Todos los productos tienen su propia página de producto excepto "OPPO Find N2 FLip", que está pensado para forzar un error 404 en la web. En el siguiente gif se muestra todo el ciclo de vida de la aplicación desde el recurso raíz:
 
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P1/wiki/g1.gif)
 
-Adicionalmente, la página principal cuenta con otros añadidos esteticos con la finalidad de darle un mayor realismo a la web. Haciendo scroll, y con una animacion de desvanecimiento, iran apareciendo un selector de productos por categorias y una seccion de reviews en carrusel que, bien van cambiando solas, o bien el usuario puede pasar de unas a otras. Esto se puede ver respresentado en el siguiente gif
+Adicionalmente, la página principal cuenta con otros añadidos estéticos con la finalidad de darle un mayor realismo a la web. Haciendo scroll, y con una animación de desvanecimiento, irán apareciendo un selector de productos por categorías y una sección de reviews en carrusel que bien, van cambiando solas, o bien el usuario puede pasar de unas a otras. Esto se puede ver representado en el siguiente gif
 
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P1/wiki/g2.gif)
 
 
-Por ultimo, la web tiene una puerta trasera al solicitar el recurso "/ls", que nos devuelve la estructura del directorio en el que esta situado el server.
+Por último, la web tiene una puerta trasera al solicitar el recurso "/ls", que nos devuelve la estructura del directorio en el que está situado el server.
 
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P1/wiki/f4.png)
 
@@ -70,18 +70,18 @@ Por ultimo, la web tiene una puerta trasera al solicitar el recurso "/ls", que n
 # Documentación técnica
 
 ## **Front-end**
-La parte front-end del proyecto cuenta con una página principal "index.html" , la cual es llamada cuando se hace peticion al recurso raiz "/" y a su vez invocará al resto de recursos utilizados en la vista, entre los cuales caben destacar el estilo y el codigo de la vista y las imágenes de los distintos.
+La parte front-end del proyecto cuenta con una página principal "index.html" , la cual es llamada cuando se hace petición al recurso raíz "/" y a su vez invocará al resto de recursos utilizados en la vista, entre los cuales caben destacar el estilo y el código de la vista y las imágenes de los distintos.
 
-El codigo de esta vista, situado en el archivo code/index.js simplemente gestiona el efecto visual de aparicion del contenido en scroll y el movimiento de las reviews situado al final de la página.
+El código de esta vista, situado en el archivo code/index.js simplemente gestiona el efecto visual de aparición del contenido en scroll y el movimiento de las reviews situado al final de la página.
 
-El resto de interactividad del usuario esta centrada en 'onclicks' configurados en el propio html que redirigiran a los recursos html
-estaticos donde se situan las páginas de los productos
+El resto de interactividad del usuario esta centrada en 'onclicks' configurados en el propio html que redirigirán a los recursos html
+estáticos donde se sitúan las páginas de los productos
 
 * _iphone.html_
 * _samsung.html_
 * _xiaomi.html_
 
-Estas vistas html presentan un codigo y estilo comun (product_page.js y .css) ya que estas páginas siguen la misma estructura, siendo especialmente desafiante a la hora de gestionar el carrusel de fotos pues a traves de codigo es necesario manejar las distintas urls asociadas a las imágenes manejadas. El truco consiste en utilizar una estructura de datos solida que te permita manipular los nombres del fichero con sencillez, siendo el caso de esta paractica:
+Estas vistas HTML presentan un código y estilo común (product_page.js y .css) ya que estas páginas siguen la misma estructura, siendo especialmente desafiante a la hora de gestionar el carrusel de fotos, pues a través de código es necesario manejar las distintas urls asociadas a las imágenes manejadas. El truco consiste en utilizar una estructura de datos sólida que te permita manipular los nombres del fichero con sencillez, siendo el caso de esta práctica:
 
                                                      ` mv_marca_producto_NumeroImagen `
 
@@ -89,12 +89,13 @@ Esto se puede ver en diversos archivos de P1/images
 
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P1/wiki/f1.png)
 
-El resto del codigo simplemente escucha cuando los botones del carrusel son apretador para aumentar o disminuir el "numeroImagen" de la foto e ir rotandolas.
+El resto del código simplemente escucha cuando los botones del carrusel son apretador para aumentar o disminuir el "numeroImagen" de la foto e ir rotándolas.
 
 ## **Back-end**
-Esta realizado con Node.js y escucha en el puerto 9000. Todo su codigo esta situado en el archivo tienda.js y consta de tres funciones basicas que ayudan a mantener el codigo limpio.
 
-* **OK** -> Devuelve el fichero pedido ademas de un 200 OK
+Está realizado con Node.js y escucha en el puerto 9000. Todo su código está situado en el archivo tienda.js y consta de tres funciones básicas que ayudan a mantener el código limpio.
+
+* **OK** -> Devuelve el fichero pedido además de un 200 OK
 
 <pre>
 <code>
@@ -125,7 +126,7 @@ function NOT_OK(res){
 </code>
 </pre>
 
-* **print_info_req** -> Se activa cada vez que llega un mensaje y devuelve informacion de utilidad a traves de la terminal del servidor
+* **print_info_req** -> Se activa cada vez que llega un mensaje y devuelve información de utilidad a través de la terminal del servidor
 
 <pre>
 <code>
