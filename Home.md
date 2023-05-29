@@ -1,9 +1,8 @@
-# LTAW
 
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P0/wiki/header.png)
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P0/wiki/Logo_URJC.png)
 
-
+# LTAW
 Este proyecto está dedicado al desarrollo de las prácticas necesarias de la asignatura **_"LTAW"_** impartida por la URJC.
 Esta asignatura está enfocada al desarrollo de tecnologías web fullstack desde principalmente la perspectiva del backend.
 
@@ -15,7 +14,17 @@ Esta asignatura está enfocada al desarrollo de tecnologías web fullstack desde
 * **[Práctica 4](https://github.com/agutig/LTAW-Practicas/wiki/Pr%C3%A1ctica-4)**
 
 ## Sobre mi.
-Soy un joven estudiante de la URJC que cursa un grado especializado en sonido e imagen dentro del área de _telecomunicaciones_. Puedes conocer más sobre mis habilidades viendo otros proyectos en este github.
+Soy un joven estudiante de la URJC que cursa un grado especializado en sonido e imagen dentro del área de _telecomunicaciones_. Mi experiencia profesional se centra en el campo de las telecomunicaciones. Además, poseo conocimientos e interés en áreas relacionadas como el desarrollo de software y la teoría de la señal.
+
+Me encuentro en la fase final de la carrera de Ingeniería de Telecomunicaciones, especialidad en sistemas audiovisuales. Actualmente estoy trabajando en mi proyecto fin de carrera en el entorno ROS2.
+
+Posteriormente cursaré el Doble Máster en Ingeniería de Telecomunicación (habilitante) y en Teoría de la Señal y Comunicaciones.
+
+Puedes conocer más sobre mis habilidades viendo otros proyectos en este github. Personalmente, te recomiendo mis siguientes proyectos:
+
+1. [1Productivity](https://github.com/agutig/1Productivity_code): Aplicación front-end para la gestión de productividad.
+2. [Paquet Sniffer](https://github.com/agutig/Complete_Python_Packet_Sniffer) : Un sniffer de paquetes general para python.
+3. [Minimalist local web server](https://github.com/agutig/MLWS--Minimalist-Local-web-server- ): Un servidor local web con tecnología de enciptación.
 
 ## Descripción técnica
 
