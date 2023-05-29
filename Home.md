@@ -1,7 +1,7 @@
 
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P0/wiki/header.png)
 
-# LTAW
+# LTAW : LABORATORIO DE TECNOLOGIAS AUDIOVISUALES EN LA WEB
 Este proyecto está dedicado al desarrollo de las prácticas necesarias de la asignatura **_"LTAW"_** (LABORATORIO DE TECNOLOGIAS AUDIOVISUALES EN LA WEB) impartida por la URJC.Esta asignatura está enfocada al desarrollo de tecnologías web fullstack desde principalmente la perspectiva del backend.
 
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P0/wiki/node.jpg)
