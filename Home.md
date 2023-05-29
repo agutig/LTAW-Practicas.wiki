@@ -15,7 +15,7 @@ Este proyecto está dedicado al desarrollo de las prácticas necesarias de la as
 * **[Práctica 3](https://github.com/agutig/LTAW-Practicas/wiki/Pr%C3%A1ctica-3)**
 * **[Práctica 4](https://github.com/agutig/LTAW-Practicas/wiki/Pr%C3%A1ctica-4)**
 
-## Sobre mi.
+## Sobre mí.
 Soy un joven estudiante de la URJC que cursa un grado especializado en sonido e imagen dentro del área de _telecomunicaciones_. Mi experiencia profesional se centra en el campo de las telecomunicaciones. Además, poseo conocimientos e interés en áreas relacionadas como el desarrollo de software y la teoría de la señal.
 
 Me encuentro en la fase final de la carrera de Ingeniería de Telecomunicaciones, especialidad en sistemas audiovisuales. Actualmente, estoy trabajando en mi proyecto fin de carrera en el entorno ROS2.
@@ -28,9 +28,11 @@ Puedes conocer más sobre mis habilidades viendo otros proyectos en este GitHub.
 2. [Packet Sniffer](https://github.com/agutig/Complete_Python_Packet_Sniffer) : Un sniffer de paquetes general para Python.
 3. [Minimalist local web server](https://github.com/agutig/MLWS--Minimalist-Local-web-server- ): Un servidor local web con tecnología de encriptación.
 
+También, puedes seguirme/agregarme a mi [LinkedIn](https://www.linkedin.com/in/alvaro-gutierrez-garcia-/) para ponerte en contacto conmigo o conocerme mejor.
+
 ## Descripción técnica
 
-### Este proyecto esta corriendo en:
+### Este proyecto está corriendo en:
 
 #### **Hardware:**
 
