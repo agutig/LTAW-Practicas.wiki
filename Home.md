@@ -30,6 +30,10 @@ Puedes conocer más sobre mis habilidades viendo otros proyectos en este GitHub.
 
 También, puedes seguirme/agregarme a mi [LinkedIn](https://www.linkedin.com/in/alvaro-gutierrez-garcia-/) para ponerte en contacto conmigo o conocerme mejor.
 
+### Idiomas:
+* Castellano (Nativo)
+* Inglés (B1)
+
 ## Descripción técnica
 
 ### Este proyecto está corriendo en:
