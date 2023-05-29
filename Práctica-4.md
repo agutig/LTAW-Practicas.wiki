@@ -4,7 +4,7 @@
 # Introducción
 En esta práctica se pide al usuario dotar al servidor de la P3 de una interfaz de usuario a traves de una aplicacion de escritorio realizado con el framework/libreria "electron.js"
 
-# Manual de usuario
+# **Manual de usuario**
 
 ## Abrir la aplicacion a traves de su empaquetado (solo Linux)
 Los sistemas Linux pueden acceder a la aplicacion directamente a través de su archivo de empaquetado. Para ello:
@@ -13,7 +13,7 @@ Los sistemas Linux pueden acceder a la aplicacion directamente a través de su a
 
 2. En ella encontrarás el archivo de empaquetado "P4_linux.AppImage" , dale doble click o abre una terminal y escribe el comando "./P4_linux.AppImage" para iniciar la aplicación.
 
-## Abrir la aplicacion desde la terminal.
+## **Abrir la aplicacion desde la terminal.**
 Para poder abrir la aplicacion, primero deberás descargarte el siguiente software/codigo:
 
 1. Instala nodejs en tu ordenador, puedes hacerlo a traves del siguiente [enlace](https://nodejs.org/es)
@@ -25,7 +25,8 @@ Para poder abrir la aplicacion, primero deberás descargarte el siguiente softwa
 4. Por ultimo, puedes acceder **como cliente** a la aplicacion introduciendo en cualquier navegador moderno (Chrome,Firefox,etc...) la URL: http://localhost:9000/
 
 
-## Demostración de las carácterísticas de la aplicación
+## **Demostración de las carácterísticas de la aplicación**
+
 La aplicación es una ampliación del servidor de la P3 a la que se le añade una interfaz de usuario que permite un mejor manejo de este, por ello, la aplicación contiene todas las funciones previas de la P3 a nivel de cliente. Siendo las novedades del servidor las siguientes:
 
 
@@ -54,26 +55,25 @@ Finalmente, y como dato curioso, si se escanea el código QR que da a el icono d
 
 <img src="https://github.com/agutig/LTAW-Practicas/blob/main/P4/wiki/g3.gif"  width="1000" >
 
-# Documentación técnica
+# **Documentación técnica**
 
 Como se ha explicado previamente, la aplicación se ha realizado utilizando la libreria "electron" que nos permite generar aplicaciones nativas utilizando tecnologías web .El código respectivo a la aplicación de la siguiente manera:
 
-* Carpeta "Public", es exactamente la misma carpeta ubicada en la p3 y corresponde con los archivos relativos al front. Si quieres conocerlo en más detalle te recomiendo que visites la [P3 wiki](https://github.com/agutig/LTAW-Practicas/wiki/Pr%C3%A1ctica-3)
+* **Carpeta "Public"**, es exactamente la misma carpeta ubicada en la p3 y corresponde con los archivos relativos al front. Si quieres conocerlo en más detalle te recomiendo que visites la [P3 wiki](https://github.com/agutig/LTAW-Practicas/wiki/Pr%C3%A1ctica-3)
 
-* "main.js", contiene el código relativo al proceso principal del servidor y es una extensión del archivo "server.js" de la P3. La extensión de código se debe a que incorpora código que permite la comunicación con el proceso render.
+* **"main.js"**, contiene el código relativo al proceso principal del servidor y es una extensión del archivo "server.js" de la P3. La extensión de código se debe a que incorpora código que permite la comunicación con el proceso render.
 
-* Carpeta "GUI" , contiene todo el código relacionado con el proceso de renderizado. Incluye un archivo llamado "render.html" que contiene la estructura completa de la interfaz gráfica, así como un archivo "render.css" que define los estilos aplicados. Además, hay dos archivos JavaScript (render y render UI) que se encargan de gestionar el código (más adelante se explicará la razón detrás de esto). Adicionalmente presenta tres imagenes:
+* **Carpeta "GUI"** , contiene todo el código relacionado con el proceso de renderizado. Incluye un archivo llamado "render.html" que contiene la estructura completa de la interfaz gráfica, así como un archivo "render.css" que define los estilos aplicados. Además, hay dos archivos JavaScript (render y render UI) que se encargan de gestionar el código (más adelante se explicará la razón detrás de esto). Adicionalmente presenta tres imagenes:
 
-   - QR.png, es un placeholder de QR que se espera que sea reemplazado por el QR correcto al iniciar la aplicación.
-   - Logo.png, contiene el logo de la aplicación, es un QR que lleva a mi página de github.
-   - loading.png, es una imagen de cargando que por lo general no deberia ser visible. Esta esta colocada en la posición por defecto del QR y, en caso de una carga lenta del programa donde el cálculo del QR tarde, se mostrará indicando al usuario que debe esperar. Este mecanismo de seguridad esta asociado a un evento propio.
+   - _QR.png_, es un placeholder de QR que se espera que sea reemplazado por el QR correcto al iniciar la aplicación.
+   - _Logo.png_, contiene el logo de la aplicación, es un QR que lleva a mi página de github.
+   - _loading.png_, es una imagen de cargando que por lo general no deberia ser visible. Esta esta colocada en la posición por defecto del QR y, en caso de una carga lenta del programa donde el cálculo del QR tarde, se mostrará indicando al usuario que debe esperar. Este mecanismo de seguridad esta asociado a un evento propio.
 
 ![](https://github.com/agutig/LTAW-Practicas/blob/main/P4/wiki/f5.png)
 
+## **Proceso principal (main.js)**
 
-## Proceso principal (main.js)
-
-La comunicación entre el proceso main y el de renderizado se realiza de manera similar al sistema de eventos visto en sockets, por lo que, por un lado es conocido, pero por otro puede llegar a confundir. La gran mayoría del codigo nuevo relacionado con electron (con excepciones) se presenta al final del archivo por lo que te recomiendo que busques el siguiente comentario:
+La comunicación entre el proceso principal (main) y el proceso de renderizado se lleva a cabo de manera similar al sistema de eventos utilizado en los sockets. Esto significa que, por un lado, puede resultar familiar, pero por otro lado, puede generar cierta confusión. La mayor parte del código nuevo relacionado con Electron se encuentra al final del archivo, a excepción de algunos casos. Te recomendaría buscar el siguiente comentario para encontrarlo más fácilmente:
 
 <pre>
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -196,7 +196,7 @@ electron.ipcRenderer.on('QR' , (event,message) => {
 </pre>
 
 
-Dentro de renderer_UI.js encontraremos el código relativo de los inputs genberados por el servidor (mandar el mensaje de prueba, y mandar el mensaje escrito en la barra input), getDate() que registra y devuelve la hora a la que es llamada esa función con el fin de asignarsela a los mensajes, y un listener del boton intro que permite que el usuario pueda mandar el contenido del mensaje introducido sin tener que dar con el ratón al botón.
+Dentro de renderer_UI.js encontrarás el código correspondiente a los inputs generados por el servidor. Esto incluye la funcionalidad para enviar el mensaje de prueba y enviar el mensaje escrito en la barra de entrada. También se encuentra la función getDate(), que registra y devuelve la hora en la que se llama a esa función para asignarla a los mensajes. Además, hay un listener de la tecla "Intro" que permite al usuario enviar el contenido del mensaje introducido sin necesidad de hacer clic en el botón con el ratón.
 
 <pre>
 function getDate(){
@@ -246,11 +246,11 @@ sendButton.addEventListener('click', () => {
 
 
 # Agradecimiento
-Muchas grácias por tomarte el tiempo en visitar mis prácticas de la asignatura LTAW, espero que te hayan parecido interesantes o que te hayan servido de ayuda. Recuerda que todo el código esta en abierto y con licencia libre para que lo utilices/te inspires en tus propios proyectos. También dejame recomendarte otros proyectos propios relacionados:
+Muchas gracias por tomarte el tiempo de visitar mis prácticas de la asignatura LTAW. Espero que te hayan parecido interesantes o que te hayan sido de ayuda. Recuerda que todo el código está disponible en abierto y con licencia libre para que puedas utilizarlo o inspirarte en tus propios proyectos. Además, permíteme recomendarte otros proyectos propios relacionados:
 
-* [Minimalist Local web server](https://github.com/agutig/MLWS--Minimalist-Local-web-server-) : Es un servidor local con acceso encriptado que sirve para la transmisión y visualización de archivos segura entre máquinas locales. Mezcla node.js con gestión de archivos, encriptación y el pequeño reto añadido de utilizar la menor cantidad posible de librerias externas.
+* [Minimalist Local web server](https://github.com/agutig/MLWS--Minimalist-Local-web-server-) : Es un servidor local con acceso encriptado que se utiliza para la transmisión y visualización segura de archivos entre máquinas locales. Combina node.js con la gestión de archivos, encriptación y el desafío adicional de utilizar la menor cantidad posible de librerías externas.
 
-* [1Productivity](https://github.com/agutig/1Productivity_code)  : Es una aplicación web completamente front que utiliza la librería react.js (la cual puede ser un poco más compleja de utilizar en comparación con con html,js y css vanila). Consiste en una aplicación de organización de tares/ proyectos rápidos de un dia o unas semanas, en un estilo minimalista y agil, con un montón de funcionalidades chulas (Yo la uso para organizarme las temporadas de examenes). Al ser completamente front, la puedes ver y utilizar [aqui!](https://agutig.github.io/1productivity/)
+* [1Productivity](https://github.com/agutig/1Productivity_code)  : Es una aplicación web totalmente front-end que utiliza la librería react.js (que puede resultar un poco más compleja de utilizar en comparación con HTML, JS y CSS puros). Se trata de una aplicación para organizar tareas y proyectos rápidos de uno o varios días, con un estilo minimalista y ágil, que cuenta con muchas funcionalidades interesantes (Personalmente, la utilizo para organizar mis temporadas de exámenes). Al ser completamente front, ¡la puedes ver y utilizar [aqui!](https://agutig.github.io/1productivity/)
  
 ## Licencia 
 Este proyecto tiene una licencia CC-By-SA
