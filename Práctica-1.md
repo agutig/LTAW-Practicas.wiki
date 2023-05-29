@@ -145,3 +145,8 @@ function print_info_req(req) {
 }
 </code>
 </pre>
+
+
+## License 
+Este proyecto tiene una licencia CC-By-SA
+![](https://github.com/agutig/LTAW-Practicas/blob/main/P0/wiki/licencia.png)
