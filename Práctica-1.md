@@ -34,7 +34,7 @@ En mi caso en concreto, elegí una tienda de móviles ya que considero que es ba
 
 * **Mejoras BACK**
 
-    *Se ha añadido el recurso /ls . Al solicitarse ,se generará una página html al vuelo (dinámica) con un listado de todos los ficheros que están en la misma carpeta que nuestra página principal.
+    * Se ha añadido el recurso /ls . Al solicitarse ,se generará una página html al vuelo (dinámica) con un listado de todos los ficheros que están en la misma carpeta que nuestra página principal.
 
  
 # Manual de usuario
