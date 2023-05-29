@@ -16,9 +16,7 @@ Este proyecto está dedicado al desarrollo de las prácticas necesarias de la as
 * **[Práctica 4](https://github.com/agutig/LTAW-Practicas/wiki/Pr%C3%A1ctica-4)**
 
 ## Sobre mí.
-Soy Álvaro, un joven estudiante de la URJC que cursa un grado especializado en sonido e imagen dentro del área de _telecomunicaciones_. Mi experiencia profesional se centra en el campo de las telecomunicaciones. Además, poseo conocimientos e interés en áreas relacionadas como el desarrollo de software y la teoría de la señal.
-
-Me encuentro en la fase final de la carrera de Ingeniería de Telecomunicaciones, especialidad en sistemas audiovisuales. Actualmente, estoy trabajando en mi proyecto fin de carrera en el entorno ROS2.
+Soy Álvaro, un joven estudiante de la URJC que cursa un grado especializado en sonido e imagen dentro del área de _telecomunicaciones_. Mi experiencia profesional se centra en el campo de las telecomunicaciones. Además, poseo conocimientos e interés en áreas relacionadas como el desarrollo de software y la teoría de la señal. Me encuentro en la _recta_ final de la carrera y estoy trabajando en mi proyecto fin de carrera en el entorno ROS2.
 
 Posteriormente, cursaré el Doble Máster en Ingeniería de Telecomunicación (habilitante) y en Teoría de la Señal y Comunicaciones.
 
